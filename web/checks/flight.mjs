@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { checkFjord } from './fjord.mjs';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
@@ -113,6 +114,7 @@ try {
     server: { host: '127.0.0.1', port: 0 },
   });
   await dev.listen();
+  await checkFjord(browser, url, dev.resolvedUrls.local[0]);
   const page = await browser.newPage();
   await page.goto(dev.resolvedUrls.local[0]);
   await page.waitForFunction(

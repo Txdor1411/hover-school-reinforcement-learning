@@ -190,6 +190,8 @@ function selectSpace(id: Space) {
     );
   const url = new URL(location.href);
   url.searchParams.set('space', id);
+  if (id === 'fjord') url.searchParams.set('mode', 'lab');
+  else url.searchParams.delete('mode');
   history.replaceState(null, '', url);
   redrawArchive();
   paint();

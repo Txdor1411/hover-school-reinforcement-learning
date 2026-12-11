@@ -1,0 +1,383 @@
+@import '@fontsource/dm-sans/latin-400.css';
+@import '@fontsource/dm-sans/latin-600.css';
+@import '@fontsource/dm-sans/latin-700.css';
+:root {
+  font:
+    15px 'DM Sans',
+    system-ui,
+    sans-serif;
+  color: #233c39;
+  background: #d8e6e3;
+  font-synthesis: none;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+header,
+footer,
+.brand,
+.controls,
+.actions,
+.instruments,
+.map-title,
+.readout {
+  display: flex;
+  align-items: center;
+}
+header,
+footer {
+  background: #f3f4ed;
+  padding: 0 clamp(16px, 3vw, 48px);
+}
+header {
+  height: 56px;
+  gap: 22px;
+  border-bottom: 1px solid #65787350;
+}
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+.brand,
+.lab {
+  text-decoration: none;
+}
+.brand {
+  gap: 9px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+}
+.lab {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 700;
+}
+.page-title {
+  border-left: 1px solid #9faea7;
+  padding-left: 22px;
+  font-size: 14px;
+}
+.mark {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+  transform: rotate(-12deg);
+}
+.mark i {
+  border: 3px solid #244e46;
+  border-radius: 50%;
+}
+.mark i:first-child {
+  border-color: #b74e29;
+}
+main {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+}
+#viewport {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: 0;
+  touch-action: none;
+}
+.chart,
+.console,
+.readout,
+.fallback {
+  position: absolute;
+  background: rgba(249, 249, 239, 0.94);
+  border: 1px solid #ffffffa6;
+  box-shadow: 0 3px 20px #1d383322;
+  border-radius: 10px;
+}
+.chart {
+  top: 20px;
+  right: 22px;
+  width: 170px;
+  padding: 11px 12px;
+}
+.map-title {
+  font-size: 13px;
+  font-weight: 700;
+  justify-content: space-between;
+}
+.map-title span,
+.chart label,
+.chart output {
+  font:
+    11px ui-monospace,
+    monospace;
+}
+.chart canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 7px 0;
+  border-radius: 5px;
+}
+.chart label {
+  display: block;
+  color: #546761;
+}
+.chart select {
+  font:
+    600 13px 'DM Sans',
+    sans-serif;
+  color: inherit;
+  width: 100%;
+  padding: 5px 0;
+  border: 0;
+  border-bottom: 1px solid #c1ccc3;
+  background: transparent;
+}
+.chart output {
+  display: block;
+  margin-top: 6px;
+}
+.readout {
+  left: 22px;
+  top: 20px;
+  gap: 7px;
+  padding: 8px 11px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.indicator {
+  width: 7px;
+  height: 7px;
+  background: #a65a32;
+  border-radius: 50%;
+}
+.airborne .indicator {
+  background: #348259;
+}
+.console {
+  left: 22px;
+  bottom: 20px;
+  width: min(440px, calc(50% - 78px));
+  padding: 16px 18px 12px;
+}
+.controls {
+  justify-content: space-between;
+  gap: 12px;
+}
+h1 {
+  font-size: 26px;
+  letter-spacing: -0.065em;
+  line-height: 1;
+  margin: 0;
+}
+.controls p {
+  font-size: 12px;
+  line-height: 1.35;
+  color: #4f635d;
+  margin: 6px 0 0;
+  max-width: 238px;
+}
+button {
+  color: inherit;
+  font:
+    600 13px 'DM Sans',
+    sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.actions {
+  gap: 5px;
+}
+.actions button,
+.touch-controls button {
+  border: 1px solid #bdc9bf;
+  border-radius: 6px;
+  background: #f6f7ef;
+  padding: 9px 10px;
+}
+.actions button:first-child {
+  background: #245448;
+  color: white;
+  border-color: #245448;
+  white-space: nowrap;
+}
+button:disabled {
+  opacity: 0.5;
+}
+.instruments {
+  border-top: 1px solid #c9d2c8;
+  margin-top: 12px;
+  padding-top: 9px;
+  justify-content: space-between;
+  gap: 6px;
+}
+.instruments span {
+  font-size: 10px;
+  color: #51665c;
+}
+.instruments b {
+  display: block;
+  font:
+    600 13px ui-monospace,
+    monospace;
+  color: #203e34;
+  margin-top: 2px;
+}
+footer {
+  min-height: 36px;
+  gap: 22px;
+  font-size: 12px;
+}
+kbd {
+  font:
+    600 11px ui-monospace,
+    monospace;
+  color: #3d564c;
+  margin-right: 3px;
+}
+.touch-controls {
+  display: none;
+}
+.fallback {
+  left: 20%;
+  top: 40%;
+  padding: 20px;
+}
+button:focus-visible,
+a:focus-visible,
+select:focus-visible {
+  outline: 3px solid #df7137;
+  outline-offset: 2px;
+}
+@media (pointer: coarse), (max-width: 680px) {
+  header {
+    height: 44px;
+    gap: 10px;
+  }
+  .page-title {
+    padding-left: 10px;
+  }
+  .brand {
+    font-size: 17px;
+  }
+  .lab {
+    font-size: 12px;
+  }
+  footer {
+    display: none;
+  }
+  body {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .chart {
+    top: 8px;
+    right: 8px;
+    width: 114px;
+    padding: 7px;
+  }
+  .chart canvas {
+    margin: 4px 0;
+  }
+  .map-title,
+  .chart select {
+    font-size: 11px;
+  }
+  .chart label {
+    display: none;
+  }
+  .readout {
+    left: 8px;
+    top: 8px;
+    font-size: 11px;
+  }
+  .console {
+    left: 8px;
+    bottom: max(7px, env(safe-area-inset-bottom));
+    width: min(450px, calc(100% - 16px));
+    padding: 10px 12px;
+  }
+  .controls p {
+    font-size: 11px;
+    max-width: 210px;
+  }
+  h1 {
+    font-size: 22px;
+  }
+  .instruments {
+    margin-top: 7px;
+    padding-top: 5px;
+  }
+  .touch-controls {
+    position: absolute;
+    bottom: 128px;
+    left: 8px;
+    right: 8px;
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  .pad,
+  .trim {
+    display: grid;
+    gap: 3px;
+    pointer-events: auto;
+  }
+  .pad {
+    grid-template-columns: repeat(3, 43px);
+  }
+  .pad button:first-child {
+    grid-column: 2;
+  }
+  .pad button:nth-child(2) {
+    grid-column: 1;
+  }
+  .trim {
+    grid-template-columns: repeat(2, 44px);
+  }
+  .touch-controls button {
+    height: 44px;
+    background: #f4f6e8df;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    padding: 0;
+    font-size: 16px;
+    box-shadow: 0 1px 5px #19332a33;
+  }
+  .touch-controls button:active {
+    background: #c9e1d3;
+  }
+}
+@media (max-height: 500px) and (pointer: coarse) {
+  .chart canvas {
+    width: 62px;
+    margin: auto;
+  }
+  .chart {
+    width: 110px;
+  }
+  .console {
+    left: 50%;
+    transform: translateX(-50%);
+    width: 350px;
+  }
+  .touch-controls {
+    bottom: 8px;
+  }
+  .readout {
+    top: 5px;
+  }
+  .controls p {
+    display: none;
+  }
+}

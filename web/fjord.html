@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#e9ede4" />
+    <title>Fly the fjord · Hover School</title>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./"
+        ><span class="mark" aria-hidden="true"
+          ><i></i><i></i><i></i><i></i></span
+        >Hover School</a
+      ><span class="page-title">Fjord Deck</span
+      ><a class="lab" href="./?space=fjord&amp;mode=lab">RL flight lab ↗</a>
+    </header>
+    <main id="world">
+      <canvas
+        id="viewport"
+        tabindex="0"
+        aria-label="Fjord flight world. Use W A S D to move, Q and E to turn, R and F to climb and descend."
+      ></canvas>
+      <div class="readout">
+        <span class="indicator"></span
+        ><output id="flight-state" aria-live="polite">Loading world…</output>
+      </div>
+      <section class="chart" aria-label="Navigation chart">
+        <div class="map-title">Fjord chart <span>N ↑</span></div>
+        <canvas
+          id="map"
+          width="270"
+          height="270"
+          aria-label="Top-down terrain chart showing your aircraft and the landing sites"
+        ></canvas
+        ><label for="destination">Destination</label
+        ><select id="destination"></select
+        ><output id="range"></output>
+      </section>
+      <section class="console" aria-label="Flight controls">
+        <div class="controls">
+          <div>
+            <h1>Fly the fjord</h1>
+            <p id="brief">
+              Lift off from the dock and land on the marked pads.
+            </p>
+          </div>
+          <div class="actions">
+            <button id="launch" disabled>Take off</button
+            ><button id="home" title="Return to the launch deck">Reset</button>
+          </div>
+        </div>
+        <div class="instruments">
+          <span>Altitude <b id="height">0.0 m</b></span
+          ><span>Speed <b id="velocity">0.0 m/s</b></span
+          ><span>Heading <b id="heading">000°</b></span
+          ><span>Landings <b id="visits">0 / 3</b></span>
+        </div>
+      </section>
+      <div class="touch-controls" aria-label="Touch flight controls">
+        <div class="pad">
+          <button data-action="forward" aria-label="Fly forward">↑</button
+          ><button data-action="left" aria-label="Fly left">←</button
+          ><button data-action="back" aria-label="Fly backward">↓</button
+          ><button data-action="right" aria-label="Fly right">→</button>
+        </div>
+        <div class="trim">
+          <button data-action="turnLeft" aria-label="Turn left">↶</button
+          ><button data-action="turnRight" aria-label="Turn right">↷</button
+          ><button data-action="rise">Up</button
+          ><button data-action="lower">Down</button>
+        </div>
+      </div>
+      <p class="fallback" hidden id="fallback">
+        The 3D world needs WebGL 2.
+        <a href="./">Open the illustrated flight lab</a>
+      </p>
+    </main>
+    <footer>
+      <span><kbd>W A S D</kbd> Move</span><span><kbd>Q E</kbd> Turn</span
+      ><span><kbd>R F</kbd> Climb / descend</span
+      ><span><kbd>P</kbd> Pause</span>
+    </footer>
+    <script type="module" src="/src/explore.ts"></script>
+  </body>
+</html>

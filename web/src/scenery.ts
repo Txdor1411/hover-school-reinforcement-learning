@@ -1,9 +1,11 @@
 import * as T from 'three';
+import { makeFjordRegion } from './fjord-region';
+import { addFjordWaterAndSky, timberDeck } from './fjord';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 export const spaces = {
   tunnel: { name: 'Wind Tunnel', color: 0xbfcbd0, fog: 0.035, light: 0xffffff },
-  fjord: { name: 'Fjord Deck', color: 0xc2d6d5, fog: 0.021, light: 0xffe6c6 },
+  fjord: { name: 'Fjord Deck', color: 0xc3d7da, fog: 0.0058, light: 0xffe6c6 },
   circuit: {
     name: 'Night Circuit',
     color: 0x151526,
@@ -233,6 +235,28 @@ export function makeAircraft() {
     }
     solidCylinder(rotor, metal, 0, 0.003, 0, 0.005, 0.007);
   }
+  const glass = solidCylinder(body, 0x274656, 0, 0.018, 0.104, 0.009, 0.004);
+  glass.rotation.x = Math.PI / 2;
+  for (const x of [-0.025, 0.025])
+    box(body, 0xe0b28a, x, 0.07, 0.054, 0.013, 0.003, 0.01);
+  const lead = new T.CatmullRomCurve3([
+    V(0.015, 0.047, -0.072),
+    V(0.02, 0.069, -0.087),
+    V(0.047, 0.05, -0.092),
+    V(0.047, 0.029, -0.059),
+  ]);
+  part(
+    body,
+    new T.TubeGeometry(lead, 12, 0.0026, 6, false),
+    mat(0xaa4936),
+    0,
+    0,
+    0,
+  );
+  // Batch only the rigid airframe so each propeller can still turn freely.
+  body.remove(...rotors);
+  batch(body);
+  body.add(...rotors);
   return { body, rotors };
 }
 
@@ -389,138 +413,121 @@ function windTunnel(shell: T.Group, moving: T.Group) {
   };
 }
 
-function fjordDeck(shell: T.Group, moving: T.Group) {
-  // Several terrain belts surround the water. Lower the horizon down the channel.
-  const rockColors = [0x658387, 0x6a8684, 0x506e6b, 0xb9c8bf];
-  const pine = new T.ConeGeometry(1, 1, 7);
-  for (let k = 0; k < 2; k++) {
-    const vertices: number[] = [],
-      colors: number[] = [];
-    const nr = 7,
-      na = 104;
-    function pt(i: number, j: number) {
-      const a = ((i % na) / na) * 2 * Math.PI;
-      const r = 10 + k * 15 + j * 2.0 + 0.9 * Math.sin(a * 9 + j * 0.2);
-      const banks = 0.2 + 0.8 * Math.pow(Math.abs(Math.cos(a + 0.18)), 0.72);
-      const ridge =
-        4 + 2.6 * Math.sin(a * 6.0 + 0.4 * k) + 1.4 * Math.cos(a * 11);
-      const y =
-        -1.55 +
-        Math.sin((j / nr) * Math.PI * 0.85) * (ridge + 6 * k) * banks +
-        0.42 * Math.sin(i * 1.1 + j * 0.6) * Math.sin((j / nr) * Math.PI);
-      return V(Math.cos(a) * r, y, Math.sin(a) * r);
-    }
-    function tri(a: T.Vector3, b: T.Vector3, c: T.Vector3) {
-      const y = (a.y + b.y + c.y) / 3,
-        normal = b.clone().sub(a).cross(c.clone().sub(a)).normalize();
-      const color = new T.Color(
-        y > 4.0 && Math.abs(normal.y) > 0.54
-          ? 0xe0e7e1
-          : rockColors[k ? 0 : y < 1 ? 2 : 1],
-      );
-      color.multiplyScalar(0.94 + 0.05 * Math.cos(a.x * 0.9));
-      for (const v of [a, b, c]) {
-        vertices.push(v.x, v.y, v.z);
-        colors.push(color.r, color.g, color.b);
-      }
-    }
-    for (let i = 0; i < na; i++)
-      for (let j = 0; j < nr; j++) {
-        const a = pt(i, j),
-          b = pt(i + 1, j),
-          c = pt(i + 1, j + 1),
-          d = pt(i, j + 1);
-        tri(a, b, c);
-        tri(a, c, d);
-        if (
-          k === 0 &&
-          (j === 1 || j === 2) &&
-          a.y > -0.8 &&
-          a.y < 2.1 &&
-          (i + j) % 3 !== 0
-        ) {
-          const h = 0.4 + 0.55 * (0.5 + 0.5 * Math.sin(i * 53 + j * 13));
-          const loc = a
-            .clone()
-            .add(b)
-            .add(c)
-            .multiplyScalar(1 / 3);
-          solidCylinder(
-            shell,
-            0x4e5143,
-            loc.x,
-            loc.y + 0.16 * h,
-            loc.z,
-            0.05 * h,
-            0.34 * h,
-          );
-          part(
-            shell,
-            pine,
-            mat(i % 2 ? 0x3e5b53 : 0x536c5d),
-            loc.x,
-            loc.y + 0.62 * h,
-            loc.z,
-            0.31 * h,
-            0.99 * h,
-            0.31 * h,
-          );
-        }
-      }
-    const g = new T.BufferGeometry();
-    g.setAttribute('position', new T.Float32BufferAttribute(vertices, 3));
-    g.setAttribute('color', new T.Float32BufferAttribute(colors, 3));
-    g.computeVertexNormals();
-    shell.add(
-      new T.Mesh(
-        g,
-        new T.MeshStandardMaterial({
-          vertexColors: true,
-          side: T.DoubleSide,
-          flatShading: true,
-        }),
-      ),
-    );
-  }
-  const waterMaterial = new T.ShaderMaterial({
-    fog: false,
-    uniforms: { clock: { value: 0 } },
-    vertexShader:
-      'varying vec3 world;void main(){vec4 p=modelMatrix*vec4(position,1.);world=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}',
-    fragmentShader: `varying vec3 world;uniform float clock;void main(){
-      vec2 uv=world.xz;float w=sin(uv.y*8.+sin(uv.x*2.+clock*.40)+clock*.9);
-      float rip=pow(max(0.,w),12.)*(.45+.55*sin(uv.x*3.+uv.y+clock*.18));
-      vec3 c=mix(vec3(.085,.245,.242),vec3(.39,.57,.53),smoothstep(1.,25.,length(uv)));
-      gl_FragColor=vec4(c+vec3(.047,.051,.041)*rip,1.);
-      #include <colorspace_fragment>
-    }`,
-  });
-  const water = new T.Mesh(new T.PlaneGeometry(110, 110), waterMaterial);
-  water.position.y = -0.83;
-  water.rotation.x = -Math.PI / 2;
-  moving.add(water);
-  box(shell, 0x6b6660, -0.5, -0.32, 0.12, 3.8, 0.57, 4.5);
-  for (let i = 0; i < 29; i++)
-    box(
+function fjordDeck(shell: T.Group, moving: T.Group, redraw: () => void) {
+  const x = -0.48,
+    z = 0.12,
+    width = 3.84,
+    length = 4.52;
+  const steel = 0x677573,
+    timber = 0x76604d,
+    iron = 0x344647;
+  const surface = part(
+    shell,
+    new T.PlaneGeometry(width, length),
+    timberDeck(redraw),
+    x,
+    0,
+    z,
+  );
+  surface.rotation.x = -Math.PI / 2;
+  box(shell, timber, x, -0.09, z, width, 0.17, length);
+
+  // The float drums and crossbeams show below the deck when orbiting.
+  for (const side of [-1, 1]) {
+    const edge = x + side * (width / 2 - 0.04);
+    box(shell, iron, edge, -0.22, z, 0.095, 0.23, length);
+    const drum = solidCylinder(
       shell,
-      i % 4 === 0 ? 0xc0a37c : 0xcbae88,
-      -2.36 + i * 0.135,
-      -0.026,
-      0.12,
-      0.128,
-      0.05,
-      4.52,
+      0x364747,
+      edge - side * 0.31,
+      -0.58,
+      z,
+      0.31,
+      length - 0.12,
     );
-  for (const x of [-2.36, 1.42])
-    box(shell, 0x665d52, x, -0.095, 0.12, 0.08, 0.14, 4.56);
-  ring(shell, 0xeee7d0, 0, 0.009, 0, 0.78, 0.014, true);
-  for (const z of [-1.9, -0.85, 0.2, 1.25, 2.15]) {
-    box(shell, 0x777e78, -2.36, 0.22, z, 0.038, 0.45, 0.038);
+    drum.rotation.x = Math.PI / 2;
+    for (const dz of [-1.52, -0.51, 0.51, 1.52]) {
+      const collar = solidCylinder(
+        shell,
+        steel,
+        drum.position.x,
+        -0.58,
+        z + dz,
+        0.321,
+        0.075,
+      );
+      collar.rotation.x = Math.PI / 2;
+    }
   }
-  box(shell, 0x95836d, -2.36, 0.45, 0.12, 0.064, 0.046, 4.53);
-  return (t: number) => {
-    waterMaterial.uniforms.clock.value = t;
-  };
+
+  // Rounded rail, tension cables and bolted footplates on the port edge.
+  const railX = x - width / 2 + 0.085;
+  for (const postZ of [-2.04, -0.96, 0.12, 1.2, 2.28]) {
+    part(
+      shell,
+      softBox,
+      mat(steel, true, true),
+      railX,
+      0.018,
+      postZ,
+      0.12,
+      0.03,
+      0.15,
+    );
+    solidCylinder(shell, steel, railX, 0.24, postZ, 0.026, 0.45);
+    for (const dz of [-0.047, 0.047])
+      solidCylinder(
+        shell,
+        iron,
+        railX + 0.034,
+        0.036,
+        postZ + dz,
+        0.008,
+        0.008,
+      );
+  }
+  for (const y of [0.17, 0.32])
+    tube(shell, steel, V(railX, y, -2.04), V(railX, y, 2.28), 0.005);
+  part(shell, softBox, mat(timber), railX, 0.478, z, 0.084, 0.053, 4.49);
+
+  // Two low mooring cleats leave the pilot's view across the water open.
+  for (const cleatZ of [-1.89, 2.13]) {
+    const cleatX = x + width / 2 - 0.17;
+    part(shell, softBox, mat(iron), cleatX, 0.018, cleatZ, 0.12, 0.035, 0.28);
+    for (const dz of [-0.065, 0.065])
+      tube(
+        shell,
+        steel,
+        V(cleatX, 0.026, cleatZ + dz),
+        V(cleatX, 0.105, cleatZ + dz * 1.4),
+        0.021,
+      );
+    part(
+      shell,
+      softBox,
+      mat(steel, true, true),
+      cleatX,
+      0.11,
+      cleatZ,
+      0.06,
+      0.04,
+      0.36,
+    );
+  }
+
+  const paint = mat(0xe1d6b7);
+  const arc = new T.RingGeometry(0.75, 0.777, 48, 1, 0.085, Math.PI / 2 - 0.17);
+  for (let quarter = 0; quarter < 4; quarter++) {
+    const mark = part(shell, arc, paint, 0, 0.003, 0);
+    mark.rotation.order = 'YXZ';
+    mark.rotation.y = (quarter * Math.PI) / 2;
+    mark.rotation.x = -Math.PI / 2;
+  }
+  for (const side of [-1, 1]) {
+    box(shell, 0xe1d6b7, side * 0.82, 0.003, 0, 0.13, 0.003, 0.025);
+    box(shell, 0xe1d6b7, 0, 0.003, side * 0.82, 0.025, 0.003, 0.13);
+  }
+  return addFjordWaterAndSky(moving, redraw);
 }
 
 function nightCircuit(shell: T.Group, moving: T.Group) {
@@ -657,7 +664,7 @@ function nightCircuit(shell: T.Group, moving: T.Group) {
     chasers.forEach((m, i) => (m.position.z = -8 + ((i * 3.3 + t * 1.2) % 16)));
 }
 
-export function makeSpace(id: Space) {
+export function makeSpace(id: Space, redraw: () => void) {
   const root = new T.Group(),
     shell = new T.Group(),
     moving = new T.Group();
@@ -666,7 +673,9 @@ export function makeSpace(id: Space) {
     tunnel: windTunnel,
     fjord: fjordDeck,
     circuit: nightCircuit,
-  }[id](shell, moving);
+  }[id](shell, moving, redraw);
   batch(shell);
-  return { root, animate };
+  const region = id === 'fjord' ? makeFjordRegion(redraw) : undefined;
+  if (region) root.add(region.root);
+  return { root, animate, region };
 }

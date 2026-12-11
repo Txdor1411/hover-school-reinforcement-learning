@@ -19,7 +19,9 @@
           >Hover School</a
         >
         <nav aria-label="Main">
-          <a href="#lab">Flight deck</a><a href="#training">Training archive</a>
+          <a href="./fjord.html">Fly the fjord ↗</a
+          ><a href="#lab">Flight deck</a
+          ><a href="#training">Training archive</a>
         </nav>
       </div>
     </header>
@@ -29,8 +31,8 @@
           <div>
             <h1 id="heading">Flight deck</h1>
             <p>
-              Fly a trained quadcopter. Switch spaces, move the target, or test
-              a gust.
+              Fly a trained quadcopter, or
+              <a href="./fjord.html">take the controls in the 3D fjord</a>.
             </p>
           </div>
           <div class="spaces" role="group" aria-label="Flight space">
@@ -60,6 +62,7 @@
               <div class="screen-bottom">
                 <span id="mode" role="status">Loading pilot…</span>
                 <div class="camera-controls">
+                  <a class="enter-fjord" href="./fjord.html">Fly here ↗</a>
                   <span>Drag to orbit</span
                   ><button id="camera">Center camera</button>
                 </div>
@@ -226,6 +229,6 @@
         >Source code ↗</a
       >
     </footer>
-    <script type="module" src="/src/main.ts"></script>
+    <script type="module" src="/src/lab-entry.ts"></script>
   </body>
 </html>

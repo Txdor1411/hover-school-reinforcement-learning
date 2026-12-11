@@ -102,7 +102,7 @@ export class FlightSpace {
   }
   select(id: Space) {
     if (!this.worlds.has(id)) {
-      const world = makeSpace(id);
+      const world = makeSpace(id, () => this.render());
       world.root.traverse((o) => {
         if (o instanceof T.Mesh) o.receiveShadow = true;
       });
@@ -111,9 +111,14 @@ export class FlightSpace {
     }
     for (const [key, world] of this.worlds) world.root.visible = key === id;
     this.key = id;
+    this.camera.far = id === 'fjord' ? 510 : 110;
+    this.camera.updateProjectionMatrix();
     const style = spaces[id];
     this.scene.background = new T.Color(style.color);
     this.scene.fog = new T.FogExp2(style.color, style.fog);
+    if (id === 'fjord') this.sun.position.set(-4.2, 4.4, 1.8);
+    else this.sun.position.set(-2.5, 6, 3);
+    this.fill.groundColor.setHex(id === 'fjord' ? 0x8c9f96 : 0x899190);
     this.sun.color.setHex(style.light);
     this.sun.intensity = id === 'circuit' ? 3 : 2.55;
     this.fill.intensity = id === 'circuit' ? 1.32 : 1.75;

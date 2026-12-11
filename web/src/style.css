@@ -675,3 +675,9 @@ footer {
     padding-top: 10px;
   }
 }
+
+.enter-fjord { display:none; }
+body[data-theme='fjord'] .enter-fjord {
+  display:block; pointer-events:auto; background:#245448; color:#fff;
+  padding:6px 9px; border-radius:5px; font:inherit; text-decoration:none;
+}

@@ -37,6 +37,12 @@ ONNX Runtime Web runs the deterministic output of each saved Unity ML-Agents pol
 
 The TypeScript model follows the training simulator's estimated mass, inertia, thrust curve, motor lag and drag. It uses semi-implicit integration with a quaternion orientation, a ground-height cutoff and a six-metre flight boundary. Unity uses PhysX and individual collision shapes. Browser recovery times describe the browser simulation. The physical aircraft has no verified flight result.
 
+## Fly the fjord
+
+Open `fjord.html` in the built site to pilot the simulated aircraft across a 284 × 270 m flight area. Select **Take off**, use WASD to move relative to the nose, Q/E to turn and R/F to climb or descend. Touch devices show equivalent controls. The chart gives the bearing and horizontal distance to a selected landing pad. Hold descend to land. The channel runs beneath a suspension bridge and links the lightkeeper’s island, fishing village and north lookout.
+
+The manual controller uses damped, player-commanded velocity. The RL flight lab has its own entry and runs the saved ONNX policies. Terrain contact in the fjord uses the rendered heightfield triangles. Buildings, trees and the bridge use simplified collision volumes. The chase camera follows the aircraft through world space. A planar reflection pass renders the islands and structures into the water.
+
 ## Browser verification
 
 Run the following inside `web/` after installing its dependencies.
@@ -49,6 +55,8 @@ npm run check:flight
 The check exercises the production build at a nested URL, model-load failure and retry, checkpoint switching, mobile layout, pause, gust and reset. It compares all four browser outputs with the original ONNX graphs on 12 fixed observation vectors per checkpoint. The largest observed absolute action difference was below 0.000001.
 
 Six deterministic closed-loop trials use the same starting pose. Each pilot flies once in still air and once with a gust at 3.00 s, for up to 15 s. The Hover checkpoint averaged 3.87 cm of target error in the quiet trial and returned to the recovery region 1.94 s after the gust. V4 stayed aloft for both 15 s trials but did not satisfy the gust recovery threshold during the measured interval. These are single-pose comparisons.
+
+The free-flight checks exercise a keyboard departure, pause and reset, touch steering and return to the RL lab on a nested production URL. A fixed-step check flies to and lands on each destination and crosses under the bridge.
 
 ## Unity evidence
 
@@ -69,4 +77,7 @@ The fixed controller parameters and held-out traces document simulation results.
 
 ## Credits
 
-Unity ML-Agents and PyTorch supplied the training and export tools. ONNX Runtime Web executes the saved policies. Three.js supplies vector and quaternion math. The flight dynamics port, controls, telemetry and illustrated fjord view live in `web/src/`. The interface uses locally bundled Barlow Condensed and DM Sans from Fontsource. Codex assisted with the browser implementation, tests and evaluation.
+Unity ML-Agents and PyTorch supplied the training and export tools. ONNX Runtime Web executes the saved policies. Three.js renders the navigable fjord and the three policy spaces and supplies vector and quaternion math. The flight dynamics port, controls, telemetry and illustrated fjord view live in `web/src/`. The interface uses locally bundled Barlow Condensed and DM Sans from Fontsource. Codex assisted with the browser implementation, tests and evaluation.
+
+
+Fjord terrain, island architecture and conifers are generated in the project. The cloud texture uses original ImageGen artwork made for this scene. The sky shader samples the clouds above the horizon. Poly Haven supplies the CC0 surface textures. [Wood Planks by Amal Kumar](https://polyhaven.com/a/wood_planks), [Aerial Grass Rock by Rob Tuytel](https://polyhaven.com/a/aerial_grass_rock), [Rock Face 03 by Dario Barresi and Rico Cilliers](https://polyhaven.com/a/rock_face_03).
