@@ -43,3 +43,5 @@ wandb/
 Thumbs.db
 *.log
 *.local
+# Compact inference graphs used by the browser lab
+!web/src/models/*.onnx

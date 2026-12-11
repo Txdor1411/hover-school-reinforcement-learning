@@ -1,0 +1,62 @@
+# Browser flight lab
+
+[Play Hover School](https://txdor1411.github.io/hover-school-reinforcement-learning/). Choose a pilot and press **Send gust** to apply a 2 N horizontal force for 0.20 seconds. The recovery timer stops after 0.50 seconds continuously within 15 cm of the target at 0.10 m/s or slower. **Reset flight** restores the same starting state for all three pilots.
+
+| Pilot | Training decisions | Original model |
+|---|---:|---|
+| Rookie | 9,972 | F450Hover, December 1 afternoon run |
+| Hover | 150,095 | F450Hover, December 1 overnight run |
+| Recovery V4 | 3,000,249 | F450RecoveryV4, December 3 parallel run |
+
+Rookie and Hover are separate runs of the original hover task. V4 also observes heading and actual motor thrust and uses a different action mapping. Its curriculum includes pushes, tilted starts and drops. The three checkpoints show different capabilities and failure modes.
+
+## Running locally
+
+Install Node 24, then run these commands from the repository root.
+
+```sh
+npm --prefix web ci
+npm --prefix web run dev
+```
+
+For a static host, run `npm --prefix web run build` and serve `web/dist/` over HTTP. The build includes the models, fonts and WebAssembly runtime with relative asset paths. The browser requires no account, inference service or Unity installation.
+
+## Flight model
+
+ONNX Runtime Web runs the deterministic output of each saved Unity ML-Agents policy, including its learned normalization. The browser integrates the simulated aircraft every 20 ms, requests four actions every two steps, and holds those commands in between. The fixed starting offset is (0.08, 0.06, −0.07) m relative to a two-metre target, with a small initial tilt and pre-spun motors.
+
+The TypeScript model follows the training simulator's estimated mass, inertia, thrust curve, motor lag and drag. It uses semi-implicit integration with a quaternion orientation, a ground-height cutoff and a six-metre flight boundary. Unity uses PhysX and individual collision shapes. Browser recovery times describe the browser simulation. The physical aircraft has no verified flight result.
+
+## Browser verification
+
+Run the following inside `web/` after installing its dependencies.
+
+```sh
+npx playwright install chromium --only-shell
+npm run check:flight
+```
+
+The check exercises the production build at a nested URL, model-load failure and retry, checkpoint switching, mobile layout, pause, gust and reset. It compares all four browser outputs with the original ONNX graphs on 12 fixed observation vectors per checkpoint. The largest observed absolute action difference was below 0.000001.
+
+Six deterministic closed-loop trials use the same starting pose. Each pilot flies once in still air and once with a gust at 3.00 s, for up to 15 s. The Hover checkpoint averaged 3.87 cm of target error in the quiet trial and returned to the recovery region 1.94 s after the gust. V4 stayed aloft for both 15 s trials but did not satisfy the gust recovery threshold during the measured interval. These are single-pose comparisons.
+
+## Unity evidence
+
+The original Hover checkpoint completed 100 fresh-seed, 15-second still-air trials in Unity with mean target error of 3.94 cm. That experiment sampled policy actions. [Full hover trial data](results/hover-150095.json)
+
+The December 11 V4 evaluation used the frozen 3,000,249-step checkpoint in the Unity training player, deterministic mean actions and seeds 4111 and 4112. Each seed contributed five trials at each stage. The first two stages last 20 seconds, the others 30 seconds. Later stages include the curriculum's 20% mixture of easier starts. The skill gate checks position, velocity, attitude, heading and rotation over the last five seconds. [Full V4 trial data](results/recovery-v4-3000249.json)
+
+| V4 stage | Reached time limit | Passed final skill gate |
+|---|---:|---:|
+| Quiet hover | 10/10 | 6/10 |
+| Vertical braking | 10/10 | 3/10 |
+| Small pushes | 10/10 | 4/10 |
+| Tilt and position | 10/10 | 1/10 |
+| Large attitude | 10/10 | 0/10 |
+| Full orientation | 7/10 | 0/10 |
+
+The fixed controller parameters and held-out traces document simulation results. Learned policies still need separate tests for longer flights and any physical deployment.
+
+## Credits
+
+Unity ML-Agents and PyTorch supplied the training and export tools. ONNX Runtime Web executes the saved policies. Three.js supplies vector and quaternion math. The flight dynamics port, controls, telemetry and illustrated fjord view live in `web/src/`. The interface uses locally bundled Barlow Condensed and DM Sans from Fontsource. Codex assisted with the browser implementation, tests and evaluation.

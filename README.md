@@ -2,9 +2,9 @@
 
 **A small flight school for a neural network.**
 
-An in-progress quadcopter project exploring reinforcement learning in simulation, an interactive browser demo, and a custom physical aircraft. The goal is to make the learning visible: compare checkpoints, challenge a policy, and explain the failures that led to improvements.
+[**Play the flight lab →**](https://txdor1411.github.io/hover-school-reinforcement-learning/)
 
-**Current stage:** development environment and project scaffold. No flight policy has been trained, and no sim-to-real result is claimed. The simulator, observation/action spaces, and learning algorithm are still to be specified.
+Choose one of three trained neural pilots, send a side gust and measure how long it takes to settle back into a two-metre hover. The network runs in your browser and independently commands four simulated motors. The original hover policy averaged 3.94 cm from the target across 100 still-air Unity trials. The later recovery policy stayed airborne in 57 of 60 Unity trials and passed the final hover test in 14. [Read the methods and per-trial results](docs/browser-lab.md).
 
 ## Get started
 
@@ -17,7 +17,7 @@ npm --prefix web ci
 npm --prefix web run dev
 ```
 
-The web scaffold is available at `http://localhost:5173`. It is a starting page, not a flight simulator. The Vite server is bound to the local machine by default.
+Open the local lab at `http://localhost:5173`. For the browser demo alone, only the two npm commands above are needed.
 
 Open `Hover School Reinforcement Learning.code-workspace` in VS Code. The workspace selects `.venv`, recommends the Python and Ruff extensions, and includes tasks for setup, environment checks, formatting, and the web development server. Press **F5** to run the Python environment diagnostic.
 
@@ -37,11 +37,11 @@ GitHub Actions runs these checks on pushes and pull requests. Dependency version
 | Path | Purpose |
 |---|---|
 | `src/hover_school/` | Installable Python package and environment diagnostic |
-| `web/` | Vite + TypeScript starting point for the interactive demo |
-| `configs/` | Future training and evaluation configuration |
+| `web/` | TypeScript simulator, three ONNX policies and browser checks |
+| `configs/` | Unity ML-Agents hover and recovery training configurations |
 | `hardware/` | Physical aircraft interface and validation notes |
 | `artifacts/` | Local runs and checkpoints, excluded from Git |
-| `docs/technical-brief.md` | The open observation/action and simulator contract |
+| `docs/technical-brief.md` | Simulation and inference contract |
 | `docs/roadmap.md` | Milestones and the first implementation tasks |
 | `.vscode/` | Editor, task, and debugger configuration |
 
@@ -49,7 +49,7 @@ GitHub Actions runs these checks on pushes and pull requests. Dependency version
 
 The optional `ml` dependency set provides NumPy, Gymnasium, PyTorch, and Matplotlib. PyTorch uses the CPU wheel index on Windows and Linux for a lightweight, consistent starting environment. CUDA training is not configured. Choose and lock a GPU setup once the actual training workload and target machine are known.
 
-Installing these libraries does not select a reinforcement-learning algorithm or a physics simulator. Those decisions belong in the [technical brief](docs/technical-brief.md).
+The saved policies were trained with PPO in Unity ML-Agents. [Simulation and inference details](docs/technical-brief.md).
 
 ## The intended experience
 

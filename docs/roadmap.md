@@ -9,14 +9,14 @@
 
 ## Next
 
-- [ ] Capture the [technical brief](technical-brief.md).
-- [ ] Implement one environment and a baseline controller.
-- [ ] Run a small learning experiment and save its configuration/checkpoints.
-- [ ] Evaluate held-out initial conditions separately from training.
-- [ ] Connect a real policy to the browser and validate the control loop.
-- [ ] Add checkpoint comparison, one intervention, and a short failure explanation.
+- [x] Record the [simulation and browser contract](technical-brief.md).
+- [x] Implement the Unity hover environment and conventional hover baseline.
+- [x] Train hover and recovery policies and package three inference checkpoints.
+- [x] Evaluate held-out initial conditions and save [per-trial results](browser-lab.md#unity-evidence).
+- [x] Run deterministic ONNX policies in the browser and validate the closed loop.
+- [x] Add checkpoint selection, a side gust and the flight log.
 - [ ] Validate the custom aircraft interface and document the actual physical milestone.
 
-Target an internal submission-ready release on December 5, 2026. Recheck the [official Northern Challenge requirements](https://fjording.hackclub.com/hackathon) before submitting.
+Aim to finish submission checks by December 13, 2026. Recheck the [official Northern Challenge requirements](https://fjording.hackclub.com/hackathon) before submitting.
 
 Keep one aircraft, one core task, and one meaningful visitor intervention. Defer accounts, multiplayer, a course editor, and a large game world. The physical aircraft remains part of the project even if the software submission is released first.

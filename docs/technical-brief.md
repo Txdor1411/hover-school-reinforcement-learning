@@ -1,19 +1,17 @@
-# Technical brief
+# Simulation and inference contract
 
-The owner will provide the RL specifications. These fields remain open; a library installation is not a design decision.
+The project uses PPO in Unity ML-Agents. The browser runs each saved policy's deterministic ONNX output with its original observation normalization. The simulator integrates motion at 50 Hz and requests a new action at 25 Hz.
 
-| Field | Decision |
-|---|---|
-| Core flight task and numerical success criterion | Pending |
-| Simulator and physics update interval | Pending |
-| Observation vector, ordering, units, frames | Pending |
-| Action vector, limits, units, update rate | Pending |
-| Control handled by the NN versus flight controller | Pending |
-| Real sensor source for every observation | Pending |
-| Reward and termination conditions | Pending |
-| Reset distribution and evaluation conditions | Pending |
-| Algorithm and network | Pending |
-| Browser simulation/inference route | Pending |
-| Physical command and failsafe interface | Pending |
+| Contract | Hover and Rookie | Recovery V4 |
+|---|---|---|
+| Input | Body-frame displacement / 2, velocity / 3, world up, angular velocity / 6, four previous throttle commands | Body-frame displacement / 5, velocity / 5, world up, angular velocity / 10, four previous commands, body-frame target forward and four actual thrust fractions |
+| Observation count | 16 | 23 |
+| Output | Four adjustments of up to ±0.18 about nominal hover throttle | Four thrust requests from zero through hover thrust to full model thrust |
+| Training task | Hold position in still air, 15 s | Hover, brake and recover from disturbances and attitude changes across six lessons of 20 or 30 s |
+| Training configuration | [Hover PPO](../configs/unity/f450-hover.yaml) | [Recovery V4 PPO](../configs/unity/f450-recovery-v4.yaml) |
 
-Before training, validate a conventional baseline and inspect the environment's units, resets, and control response. Before browser or physical deployment, compare preprocessing and action scaling and then validate closed-loop behavior in the target environment.
+Motor order is front-left, front-right, back-right, back-left. The browser models gravity, estimated 0.80 kg mass, motor lag, four off-centre thrust points and body-axis drag. Each pilot receives the same starting state and gust. The browser uses its own rigid-body integration and range boundary. ONNX action parity, six browser closed-loop comparisons and the separate held-out Unity results are described in the [flight lab report](browser-lab.md).
+
+The compact browser graphs retain the learned weights. The [export script](../training/unity/export_web_models.py) extracts the deterministic output and generates reference actions from the original ONNX files, given access to the saved run archive. The packaged models and reference fixture are sufficient to build and check this release.
+
+The custom physical quadcopter has no verified real-flight result. Its sensor calibration and flight-controller interface remain open.

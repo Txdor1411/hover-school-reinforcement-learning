@@ -1,0 +1,166 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright';
+import { createServer, preview } from 'vite';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const reference = JSON.parse(
+  await readFile(new URL('./action-reference.json', import.meta.url)),
+);
+const prod = await preview({
+  root,
+  base: '/hover-school/',
+  logLevel: 'error',
+  preview: { host: '127.0.0.1', port: 0 },
+});
+let browser, dev;
+try {
+  browser = await chromium.launch();
+  const url = prod.resolvedUrls.local[0];
+  const mobile = await browser.newPage({
+    viewport: { width: 375, height: 812 },
+    reducedMotion: 'reduce',
+  });
+  const errors = [];
+  mobile.on('pageerror', (err) => errors.push(err.message));
+  await mobile.goto(url);
+  await mobile.getByRole('button', { name: 'Play', exact: true }).waitFor();
+  await mobile.waitForFunction(
+    () => document.getElementById('mode').textContent === 'Paused',
+  );
+  assert.equal(
+    await mobile.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+    true,
+  );
+  await mobile.getByRole('button', { name: 'Play', exact: true }).click();
+  await mobile.getByRole('button', { name: 'Send gust' }).click();
+  await mobile.waitForFunction(
+    () => document.querySelector('#outcome').textContent !== 'Ready for a gust',
+  );
+  await mobile.getByRole('button', { name: 'Pause', exact: true }).click();
+  const pausedTime = await mobile.locator('#clock').innerText();
+  await mobile.waitForTimeout(150);
+  assert.equal(await mobile.locator('#clock').innerText(), pausedTime);
+  await mobile.getByRole('button', { name: 'Reset flight' }).click();
+  await mobile.waitForFunction(
+    () => document.querySelector('#clock').textContent === '00:00.0',
+  );
+  await mobile.selectOption('#pilot', 'recovery');
+  await mobile.waitForFunction(
+    () => document.querySelector('#mode').textContent === 'Paused',
+  );
+  await mobile.getByRole('button', { name: 'Play', exact: true }).click();
+  for (const kind of ['rookie', 'recovery', 'hover']) {
+    await mobile.selectOption('#pilot', kind);
+    await mobile.waitForFunction(
+      () =>
+        document.querySelector('#mode').textContent === 'Live inference' &&
+        document.querySelector('#clock').textContent !== '00:00.0',
+    );
+  }
+  assert.deepEqual(errors, []);
+  await mobile.close();
+
+  const failPage = await browser.newPage();
+  await failPage.route('**/*.onnx', (route) => route.abort());
+  await failPage.goto(url);
+  await failPage.getByRole('button', { name: 'Retry loading' }).waitFor();
+  await failPage.unroute('**/*.onnx');
+  await failPage.getByRole('button', { name: 'Retry loading' }).click();
+  await failPage.waitForFunction(
+    () => document.querySelector('#mode').textContent === 'Live inference',
+  );
+  await failPage.close();
+
+  // Exercise the same policy/physics modules in Chromium without the display clock.
+  dev = await createServer({
+    root,
+    logLevel: 'error',
+    server: { host: '127.0.0.1', port: 0 },
+  });
+  await dev.listen();
+  const page = await browser.newPage();
+  await page.goto(dev.resolvedUrls.local[0]);
+  await page.waitForFunction(
+    () => document.querySelector('#mode').textContent === 'Live inference',
+  );
+  await page.getByRole('button', { name: 'Pause', exact: true }).click();
+  const results = await page.evaluate(async (reference) => {
+    const { Flight } = await import('/src/flight.ts');
+    const { loadPolicy, infer } = await import('/src/policy.ts');
+    const rows = [];
+    for (const [kind, fixture] of Object.entries(reference)) {
+      const session = await loadPolicy(kind);
+      let maxDifference = 0;
+      for (let i = 0; i < fixture.observations.length; i++) {
+        const out = await infer(
+          session,
+          Float32Array.from(fixture.observations[i]),
+        );
+        out.forEach((v, j) => {
+          maxDifference = Math.max(
+            maxDifference,
+            Math.abs(v - fixture.actions[i][j]),
+          );
+        });
+      }
+      for (const push of [false, true]) {
+        const f = new Flight(kind);
+        let sumError = 0,
+          peakError = 0,
+          peakSpeedAfterGust = 0;
+        while (f.ticks < 750 && !f.ended) {
+          if (f.ticks === 150 && push) f.gust();
+          if (f.ticks % 2 === 0)
+            f.actuate(await infer(session, f.observations()));
+          f.step();
+          if (f.ticks > 150 && f.ticks <= 165)
+            peakSpeedAfterGust = Math.max(
+              peakSpeedAfterGust,
+              f.velocity.length(),
+            );
+          sumError += f.error;
+          peakError = Math.max(peakError, f.error);
+        }
+        rows.push({
+          kind,
+          push,
+          maxDifference,
+          seconds: f.time,
+          ended: f.ended,
+          meanError: sumError / f.ticks,
+          peakError,
+          peakSpeedAfterGust,
+          recoverySeconds: f.recoveredAt,
+        });
+      }
+    }
+    return rows;
+  }, reference);
+  console.table(results);
+  for (const row of results) {
+    assert.ok(
+      row.maxDifference < 0.0001,
+      'Deterministic actions must match the full ML-Agents ONNX graph',
+    );
+    assert.ok(Number.isFinite(row.meanError) && Number.isFinite(row.peakError));
+  }
+  const quiet = results.find((r) => r.kind === 'hover' && !r.push);
+  const gust = results.find((r) => r.kind === 'hover' && r.push);
+  assert.equal(quiet.seconds, 15);
+  assert.ok(
+    quiet.meanError < 0.15,
+    'Evaluated hover checkpoint drifted in the browser port',
+  );
+  assert.ok(gust.peakSpeedAfterGust > quiet.peakSpeedAfterGust + 0.15);
+  console.log(
+    'Production controls, mobile layout, load retry, ONNX parity and closed-loop trials passed.',
+  );
+} finally {
+  await browser?.close();
+  await dev?.close();
+  await prod.close();
+}
