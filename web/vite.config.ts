@@ -4,7 +4,8 @@ export default defineConfig({
   build: {
     rolldownOptions: {
       input: {
-        lab: fileURLToPath(new URL('./index.html', import.meta.url)),
+        welcome: fileURLToPath(new URL('./index.html', import.meta.url)),
+        lab: fileURLToPath(new URL('./lab.html', import.meta.url)),
         fjord: fileURLToPath(new URL('./fjord.html', import.meta.url)),
       },
     },

@@ -37,6 +37,12 @@ ONNX Runtime Web runs the deterministic output of each saved Unity ML-Agents pol
 
 The TypeScript model follows the training simulator's estimated mass, inertia, thrust curve, motor lag and drag. It uses semi-implicit integration with a quaternion orientation, a ground-height cutoff and a six-metre flight boundary. Unity uses PhysX and individual collision shapes. Browser recovery times describe the browser simulation. The physical aircraft has no verified flight result.
 
+## Welcome and aircraft display
+
+The front page stages two package deliveries, followed by a scroll-controlled F450 assembly study and a link to the lab. The training figures come from the Unity hover evaluation and the browser policy decision rate documented below. Pausing motion freezes the couriers and the camera choreography. The page uses still renders for devices without WebGL.
+
+The welcome page, policy lab and flyable fjord share a web export of the assembled F450 frame with centre-mounted gear. It represents the preview aircraft. The motors and animated propellers are visual additions. [Model sources and licence](../web/public/model-credits.txt).
+
 ## Fly the fjord
 
 Open `fjord.html` in the built site to pilot the simulated aircraft across a 284 × 270 m flight area. Select **Take off**, use WASD to move relative to the nose, Q/E to turn and R/F to climb or descend. Touch devices show equivalent controls. The chart gives the bearing and horizontal distance to a selected landing pad. Hold descend to land. The channel runs beneath a suspension bridge and links the lightkeeper’s island, fishing village and north lookout.

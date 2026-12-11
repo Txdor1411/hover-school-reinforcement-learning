@@ -1,0 +1,17 @@
+Hover School · F450 model credits
+
+Frame F450 by Zoha
+https://www.thingiverse.com/thing:264955
+
+Shock-absorbing F450 landing gear by Wojtek (bula87)
+https://www.printables.com/model/264135-shock-absorbing-f450-landing-gear
+
+Both source models and the adapted frame mesh are licensed under
+Creative Commons Attribution-ShareAlike 4.0 International.
+https://creativecommons.org/licenses/by-sa/4.0/
+
+The browser model comes from the F450 Center Mounted Gear assembly in
+the project’s F450 Online Print Pack. The web adaptation combines the
+assembled parts, reduces polygon count, converts millimetres to metres,
+changes display materials, and encodes the result in glTF. The animated
+propellers and motors are illustrative additions.

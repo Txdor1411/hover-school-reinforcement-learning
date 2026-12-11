@@ -1,6 +1,7 @@
 import './explore.css';
 import * as T from 'three';
-import { makeAircraft, makeSpace } from './scenery';
+import { makeAircraft } from './aircraft';
+import { makeSpace } from './scenery';
 import { blocks, groundAt, sea, sites } from './fjord-ground';
 import { FreeFlight, type FlightAction } from './free-flight';
 import { makeChart } from './fjord-map';
@@ -64,7 +65,10 @@ function openWorld(renderer: T.WebGLRenderer) {
   });
   const region = world.region!,
     flight = new FreeFlight(region);
-  const aircraft = makeAircraft();
+  const aircraft = makeAircraft(() => {
+    dirty = true;
+  });
+  void aircraft.ready.catch(() => console.warn('F450 mesh unavailable.'));
   aircraft.body.scale.setScalar(2.45);
   aircraft.body.traverse((o) => {
     if (o instanceof T.Mesh) o.castShadow = true;
@@ -160,6 +164,8 @@ function openWorld(renderer: T.WebGLRenderer) {
       sn = Math.sin(h),
       cs = Math.cos(h);
     aircraft.body.position.copy(p);
+    // Align the tips of the long CAD legs to the simulated landing surface.
+    aircraft.body.position.y += 0.16015 * aircraft.body.scale.y - 0.14;
     aircraft.body.rotation.order = 'YXZ';
     aircraft.body.rotation.set(flight.pitch, Math.PI - h, flight.bank, 'YXZ');
     aircraft.rotors.forEach(

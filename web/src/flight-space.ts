@@ -1,6 +1,7 @@
 import * as T from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { makeAircraft, makeSpace, spaces, type Space } from './scenery';
+import { makeAircraft } from './aircraft';
+import { makeSpace, spaces, type Space } from './scenery';
 import { FlightView } from './view';
 import type { Flight } from './flight';
 
@@ -9,7 +10,7 @@ export class FlightSpace {
   private camera = new T.PerspectiveCamera(36, 1, 0.08, 110);
   private renderer: T.WebGLRenderer;
   private controls: OrbitControls;
-  private aircraft = makeAircraft();
+  private aircraft = makeAircraft(() => this.render());
   private worlds = new Map<Space, ReturnType<typeof makeSpace>>();
   private key: Space = 'tunnel';
   private target = new T.Group();
@@ -20,6 +21,9 @@ export class FlightSpace {
   private width = 0;
   private height = 0;
   constructor(private canvas: HTMLCanvasElement) {
+    void this.aircraft.ready.catch(() =>
+      console.warn('F450 mesh unavailable.'),
+    );
     this.renderer = new T.WebGLRenderer({
       canvas,
       antialias: true,

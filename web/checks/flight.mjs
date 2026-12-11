@@ -26,6 +26,19 @@ try {
   const errors = [];
   mobile.on('pageerror', (err) => errors.push(err.message));
   await mobile.goto(url);
+  await mobile
+    .getByRole('heading', { name: /Welcome to.*Hover Flight.*School/i })
+    .waitFor();
+  await mobile.locator('.dispatch.loaded').waitFor();
+  const motion = mobile.locator('#motion');
+  assert.equal(await motion.getAttribute('aria-pressed'), 'true');
+  await motion.click();
+  assert.equal(await motion.getAttribute('aria-pressed'), 'false');
+  await motion.click();
+  await mobile.getByRole('link', { name: 'Scroll to explore' }).click();
+  await mobile.locator('.specimen.loaded').waitFor();
+  await mobile.getByRole('link', { name: 'To the lab' }).click();
+  assert.ok(new URL(mobile.url()).pathname.endsWith('/lab.html'));
   await mobile.getByRole('button', { name: 'Play', exact: true }).waitFor();
   await mobile.waitForFunction(
     () => document.getElementById('mode').textContent === 'Paused',
@@ -98,7 +111,7 @@ try {
 
   const failPage = await browser.newPage();
   await failPage.route('**/*.onnx', (route) => route.abort());
-  await failPage.goto(url);
+  await failPage.goto(url + 'lab.html');
   await failPage.getByRole('button', { name: 'Retry loading' }).waitFor();
   await failPage.unroute('**/*.onnx');
   await failPage.getByRole('button', { name: 'Retry loading' }).click();
@@ -116,7 +129,7 @@ try {
   await dev.listen();
   await checkFjord(browser, url, dev.resolvedUrls.local[0]);
   const page = await browser.newPage();
-  await page.goto(dev.resolvedUrls.local[0]);
+  await page.goto(dev.resolvedUrls.local[0] + 'lab.html');
   await page.waitForFunction(
     () => document.querySelector('#mode').textContent === 'Live inference',
   );
