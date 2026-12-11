@@ -16,7 +16,7 @@ const prod = await preview({
 });
 let browser, dev;
 try {
-  browser = await chromium.launch();
+  browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
   const url = prod.resolvedUrls.local[0];
   const mobile = await browser.newPage({
     viewport: { width: 375, height: 812 },
@@ -61,6 +61,37 @@ try {
         document.querySelector('#clock').textContent !== '00:00.0',
     );
   }
+  await mobile.getByRole('button', { name: 'Move target right' }).click();
+  assert.match(await mobile.locator('#target-pos').innerText(), /X 0.25 m/);
+  await mobile.getByRole('button', { name: 'Pause', exact: true }).click();
+  const frozen = await mobile.locator('#clock').innerText();
+  for (const key of ['fjord', 'circuit', 'tunnel']) {
+    await mobile.locator('[data-space=' + key + ']').click();
+    assert.equal(await mobile.locator('body').getAttribute('data-theme'), key);
+    assert.equal(await mobile.locator('#clock').innerText(), frozen);
+    assert.match(await mobile.locator('#target-pos').innerText(), /X 0.25 m/);
+  }
+  await mobile.locator('[data-run=v4]').click();
+  assert.equal(await mobile.locator('#aux').innerText(), 'Full orientation');
+  await mobile.locator('#step').fill('0');
+  assert.equal(await mobile.locator('#step-value').innerText(), '2,048');
+  await mobile.locator('#replay').click();
+  await mobile.waitForFunction(
+    () => Number(document.querySelector('#step').value) > 0,
+  );
+  await mobile.locator('#replay').click();
+  assert.equal(await mobile.locator('#clock').innerText(), frozen);
+  await mobile.locator('#fly-record').click();
+  assert.equal(await mobile.locator('#pilot').inputValue(), 'recovery');
+  await mobile.locator('[data-run=hover]').click();
+  await mobile.locator('#step').fill('0');
+  assert.equal(await mobile.locator('#measure').innerText(), '8.08 cm');
+  assert.equal(
+    await mobile.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+    true,
+  );
   assert.deepEqual(errors, []);
   await mobile.close();
 

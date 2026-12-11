@@ -3,35 +3,47 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f5f3e9" />
+    <meta name="theme-color" content="#f5f6f7" />
+    <title>Hover School · Flight spaces</title>
     <meta
       name="description"
-      content="Fly three real reinforcement-learning checkpoints in a browser quadcopter simulator. Send a gust and measure how each pilot responds."
+      content="Explore three animated flight spaces, fly trained quadcopter policies and replay the recorded reinforcement-learning experiments."
     />
-    <title>Hover School · The flight lab</title>
   </head>
-  <body>
-    <header class="mast">
-      <div class="shell mast-inner">
+  <body data-theme="tunnel">
+    <header>
+      <div class="wrap bar">
         <a class="brand" href="#lab"
-          ><span class="rotors" aria-hidden="true">✣</span> Hover School</a
+          ><span class="mark" aria-hidden="true"
+            ><i></i><i></i><i></i><i></i></span
+          >Hover School</a
         >
         <nav aria-label="Main">
-          <a href="#lab">Flight lab</a><a href="#log">Flight log</a>
+          <a href="#lab">Flight deck</a><a href="#training">Training archive</a>
         </nav>
       </div>
     </header>
-    <main class="shell">
-      <section id="lab" aria-labelledby="title">
-        <div class="intro">
+    <main class="wrap">
+      <section id="lab" aria-labelledby="heading">
+        <div class="title-row">
           <div>
-            <p class="kicker"><i></i> Reinforcement learning</p>
-            <h1 id="title">The hover lab<span>.</span></h1>
+            <h1 id="heading">Flight deck</h1>
+            <p>
+              Fly a trained quadcopter. Switch spaces, move the target, or test
+              a gust.
+            </p>
           </div>
-          <p class="lede">
-            Pick a neural pilot and give it a gust. Watch the four motors work
-            to bring it back to a two-metre hover.
-          </p>
+          <div class="spaces" role="group" aria-label="Flight space">
+            <button data-space="tunnel" aria-pressed="true">
+              <i class="swatch tunnel"></i>Wind Tunnel
+            </button>
+            <button data-space="fjord" aria-pressed="false">
+              <i class="swatch fjord"></i>Fjord Deck
+            </button>
+            <button data-space="circuit" aria-pressed="false">
+              <i class="swatch circuit"></i>Night Circuit
+            </button>
+          </div>
         </div>
         <div class="station">
           <div class="monitor">
@@ -39,18 +51,21 @@
               <canvas
                 id="flight"
                 role="img"
-                aria-label="Side view of the simulated quadcopter above its hover target. Live measurements appear below."
+                aria-label="Animated quadcopter and hover target in the selected flight space"
               ></canvas>
-              <div class="scene-top">
-                <span class="view-label">Flight view</span
+              <div class="screen-top">
+                <span id="space-name">Wind Tunnel</span
                 ><span id="clock">00:00.0</span>
               </div>
-              <div class="scene-bottom">
-                <span id="mode" role="status">Loading pilot…</span
-                ><span>Target 2.00 m</span>
+              <div class="screen-bottom">
+                <span id="mode" role="status">Loading pilot…</span>
+                <div class="camera-controls">
+                  <span>Drag to orbit</span
+                  ><button id="camera">Center camera</button>
+                </div>
               </div>
             </div>
-            <div class="readings" aria-label="Flight telemetry">
+            <div class="readings" aria-label="Live telemetry">
               <div>
                 <span>Altitude</span
                 ><strong><b id="alt">—</b> <small>m</small></strong>
@@ -63,89 +78,152 @@
                 <span>Speed</span
                 ><strong><b id="speed">—</b> <small>m/s</small></strong>
               </div>
+              <div class="motor-read">
+                <span>Motor commands</span>
+                <div class="motors" aria-label="Four live motor commands">
+                  <i></i><i></i><i></i><i></i>
+                </div>
+              </div>
             </div>
           </div>
-          <aside class="controls" aria-label="Flight controls">
-            <h2>Flight controls</h2>
-            <label for="pilot">Neural pilot</label>
-            <select id="pilot">
+          <aside aria-label="Flight controls">
+            <h2>Pilot controls</h2>
+            <label for="pilot">Policy checkpoint</label
+            ><select id="pilot">
               <option value="rookie">Rookie · 9,972 steps</option>
               <option value="hover" selected>Hover · 150,095 steps</option>
               <option value="recovery">Recovery V4 · 3,000,249 steps</option>
             </select>
             <p id="pilot-note">The original still-air hover checkpoint.</p>
-            <div class="rule"></div>
-            <div class="gust-title">
-              <h3>Side gust</h3>
-              <span>2 N · 0.20 s</span>
+            <div class="tool-group">
+              <div class="tool-title">
+                <h3>Move target</h3>
+                <span>0.25 m / tap</span>
+              </div>
+              <div class="steer">
+                <div class="directions" aria-label="Nudge hover target">
+                  <button
+                    data-move="north"
+                    aria-label="Move target toward negative Z"
+                  >
+                    <b aria-hidden="true">↑</b>
+                  </button>
+                  <button data-move="west" aria-label="Move target left">
+                    <b aria-hidden="true">←</b>
+                  </button>
+                  <button
+                    data-move="south"
+                    aria-label="Move target toward positive Z"
+                  >
+                    <b aria-hidden="true">↓</b>
+                  </button>
+                  <button data-move="east" aria-label="Move target right">
+                    <b aria-hidden="true">→</b>
+                  </button>
+                </div>
+                <output id="target-pos">X 0.00 m<br />Z 0.00 m</output>
+              </div>
             </div>
-            <p>
-              Push the aircraft to the right. Every pilot gets the same force.
-            </p>
-            <button id="gust" class="primary" disabled>
-              <span aria-hidden="true">→</span> Send gust
-            </button>
+            <div class="tool-group gust-group">
+              <div class="tool-title">
+                <h3>Side gust</h3>
+                <span>2 N · 0.20 s</span>
+              </div>
+              <button id="gust" class="primary" disabled>
+                Send gust <span aria-hidden="true">→</span>
+              </button>
+              <output id="outcome" aria-live="polite">Ready for a gust</output>
+            </div>
             <div class="secondary">
               <button id="play" disabled>Pause</button
               ><button id="reset" disabled>Reset flight</button>
             </div>
-            <div class="response">
-              <span>Gust response</span
-              ><output id="outcome" aria-live="polite">Ready for a gust</output>
-            </div>
           </aside>
         </div>
       </section>
-      <section id="log" class="log" aria-labelledby="log-title">
-        <div class="log-heading">
-          <p class="kicker"><i></i> Experiment results</p>
-          <h2 id="log-title">Flight log</h2>
+      <section id="training" aria-labelledby="training-title">
+        <div class="section-head">
+          <div>
+            <h2 id="training-title">Training archive</h2>
+            <p>
+              Scrub the recorded PPO training summaries to see how each policy
+              learned.
+            </p>
+          </div>
+          <div class="run-switch" role="group" aria-label="Recorded run">
+            <button data-run="hover" aria-pressed="true">Hover</button
+            ><button data-run="v4" aria-pressed="false">Recovery V4</button>
+          </div>
         </div>
-        <article>
-          <h3>Learning to stay still</h3>
-          <p>
-            The 150,095-step pilot finished all 100 still-air trials in Unity.
-            It averaged 3.94 cm from the target over those 15-second flights.
-            The rookie comes from an earlier checkpoint of a separate hover run.
-          </p>
-        </article>
-        <article>
-          <h3>Learning to recover</h3>
-          <p>
-            V4 finished 57 of 60 Unity trials across six lessons. On the hardest
-            lesson it stayed aloft in seven of ten flights. None of those ten
-            passed the final hover test.
-          </p>
-        </article>
+        <div class="archive">
+          <div class="plot">
+            <div class="plot-title">
+              <h3 id="metric-title">Mean target error</h3>
+              <span id="metric-unit">cm</span>
+            </div>
+            <canvas
+              id="curve"
+              role="img"
+              aria-label="Recorded training history. Use the slider to inspect each logged measurement."
+            ></canvas>
+            <div class="playback">
+              <button id="replay">Replay history</button
+              ><label class="sr" for="step">Training summary</label
+              ><input id="step" type="range" min="0" max="1" value="1" />
+            </div>
+          </div>
+          <div class="detail">
+            <span class="label">Training step</span
+            ><strong id="step-value">—</strong>
+            <dl>
+              <div>
+                <dt id="measure-label">Target error</dt>
+                <dd id="measure">—</dd>
+              </div>
+              <div>
+                <dt id="aux-label">Speed</dt>
+                <dd id="aux">—</dd>
+              </div>
+            </dl>
+            <p id="run-note"></p>
+            <button id="fly-record">Fly saved checkpoint ↑</button>
+          </div>
+        </div>
       </section>
-      <details class="method">
-        <summary>How the lab works</summary>
-        <p>
-          Each pilot runs its saved ONNX network on your device 25 times per
-          simulated second. The browser models four thrust points, motor lag and
-          drag at 50 Hz. The drawing enlarges the aircraft. Each reset restores
-          the same starting pose.
-        </p>
-        <p>
-          A gust counts as recovered after half a second within 15 cm of the
-          target at 0.10 m/s or slower. Ground contact or a six-metre excursion
-          ends the browser flight. The browser uses its own rigid-body
-          integration. The flight log reports separate Unity trials. The
-          physical aircraft has yet to complete a verified flight.
-        </p>
-        <p>
+      <details id="log">
+        <summary>Methods &amp; held-out results</summary>
+        <div class="method">
+          <p>
+            The flight deck runs three saved ONNX models locally at 25 decisions
+            per simulated second. The aircraft is enlarged for visibility. Space
+            animation is illustrative. Drag the camera or nudge the target by up
+            to 0.75 m per horizontal axis.
+          </p>
+          <p>
+            The 150,095-step Hover checkpoint averaged 3.94 cm from the target
+            across 100 still-air Unity trials. The 3,000,249-step V4 checkpoint
+            reached the time limit in 57 of 60 Unity trials and passed the final
+            hover test in 14. The rookie is from a separate hover run.
+          </p>
+          <p>
+            A gust counts as recovered after 0.50 seconds within 15 cm of the
+            target at 0.10 m/s or slower. Time on the flight deck uses the
+            browser simulator. The archive follows training logs, and its
+            scrubber controls the chart. The physical aircraft has yet to
+            complete a verified flight.
+          </p>
           <a
             href="https://github.com/Txdor1411/hover-school-reinforcement-learning/blob/main/docs/browser-lab.md"
-            >Read the methods and trial data ↗</a
+            >Methods and per-trial data ↗</a
           >
-        </p>
+        </div>
       </details>
     </main>
-    <footer class="shell">
+    <footer class="wrap">
       <span>Hover School · F450 simulator</span
       ><a
         href="https://github.com/Txdor1411/hover-school-reinforcement-learning"
-        >Project on GitHub ↗</a
+        >Source code ↗</a
       >
     </footer>
     <script type="module" src="/src/main.ts"></script>

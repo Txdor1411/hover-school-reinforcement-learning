@@ -1,7 +1,9 @@
 import './style.css';
 import { Flight, dt, type PolicyKind } from './flight';
 import { loadPolicy, infer } from './policy';
-import { FlightView } from './view';
+import { createView, FlightSpace } from './flight-space';
+import { spaces, type Space } from './scenery';
+import { initArchive } from './archive';
 
 function element<T extends HTMLElement>(id: string) {
   return document.getElementById(id) as T;
@@ -12,7 +14,9 @@ const play = element<HTMLButtonElement>('play');
 const reset = element<HTMLButtonElement>('reset');
 const mode = element('mode');
 const outcome = element('outcome');
-const view = new FlightView(element<HTMLCanvasElement>('flight'));
+const view = createView(element<HTMLCanvasElement>('flight'));
+const moves = [...document.querySelectorAll<HTMLButtonElement>('[data-move]')];
+const motors = [...document.querySelectorAll<HTMLElement>('.motors i')];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const notes = {
   rookie: 'An early checkpoint from a separate hover training run.',
@@ -31,6 +35,7 @@ let lastPaint = -1;
 
 function updateControls() {
   const ready = !!session && !loadError;
+  for (const b of moves) b.disabled = !ready || !running || !!flight.ended;
   play.disabled = loading || !ready || !!flight.ended;
   reset.disabled = loading;
   gust.disabled = !running || !ready || !!flight.ended || flight.pulseTicks > 0;
@@ -49,6 +54,15 @@ function paint() {
   view.draw(flight, reduced.matches);
   element('alt').textContent = flight.position.y.toFixed(2);
   element('error').textContent = (flight.error * 100).toFixed(1);
+  element('target-pos').textContent =
+    'X ' +
+    flight.target.x.toFixed(2) +
+    ' m\nZ ' +
+    flight.target.z.toFixed(2) +
+    ' m';
+  motors.forEach((m, i) => {
+    m.style.height = (flight.commands[i] * 100).toFixed(1) + '%';
+  });
   element('speed').textContent = flight.velocity.length().toFixed(2);
   const tenths = Math.floor(flight.ticks / 5);
   element('clock').textContent =
@@ -160,5 +174,45 @@ new ResizeObserver(() => view.draw(flight, reduced.matches)).observe(
   element('flight'),
 );
 reduced.addEventListener('change', () => view.draw(flight, reduced.matches));
+const redrawArchive = initArchive((kind) => {
+  pilot.value = kind;
+  void start(kind, !reduced.matches || running);
+});
+function selectSpace(id: Space) {
+  if (!(view instanceof FlightSpace)) return;
+  view.select(id);
+  document.body.dataset.theme = id;
+  element('space-name').textContent = spaces[id].name;
+  document
+    .querySelectorAll<HTMLButtonElement>('[data-space]')
+    .forEach((b) =>
+      b.setAttribute('aria-pressed', String(b.dataset.space === id)),
+    );
+  const url = new URL(location.href);
+  url.searchParams.set('space', id);
+  history.replaceState(null, '', url);
+  redrawArchive();
+  paint();
+}
+document
+  .querySelectorAll<HTMLButtonElement>('[data-space]')
+  .forEach((b) => (b.onclick = () => selectSpace(b.dataset.space as Space)));
+element('camera').onclick = () => {
+  if (view instanceof FlightSpace) view.resetCamera();
+};
+for (const button of moves)
+  button.onclick = () => {
+    const move = button.dataset.move;
+    const dx = move === 'west' ? -0.25 : move === 'east' ? 0.25 : 0;
+    const dz = move === 'north' ? -0.25 : move === 'south' ? 0.25 : 0;
+    flight.target.x = Math.max(-0.75, Math.min(0.75, flight.target.x + dx));
+    flight.target.z = Math.max(-0.75, Math.min(0.75, flight.target.z + dz));
+    flight.gustStart = null;
+    flight.recoveredAt = null;
+    flight.quietTicks = 0;
+    paint();
+  };
+const initial = new URLSearchParams(location.search).get('space');
+selectSpace(initial === 'fjord' || initial === 'circuit' ? initial : 'tunnel');
 void start('hover', !reduced.matches);
 requestAnimationFrame(frame);

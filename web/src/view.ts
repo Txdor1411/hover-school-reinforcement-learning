@@ -201,13 +201,13 @@ export class FlightView {
     );
     const scale = Math.min((h * 0.7) / span, w * 0.28);
     const cx = w * 0.52,
-      padY = h * 0.88,
-      targetY = padY - 2 * scale;
+      padY = h * 0.88;
     const project = (v: Vector3): Point => [
       cx + (0.91 * v.x - 0.415 * v.z) * scale,
       padY + (0.415 * v.x + 0.91 * v.z) * 0.3 * scale - v.y * scale,
     ];
     const [x, y] = project(f.position);
+    const [targetX, targetY] = project(f.target);
     c.fillStyle = '#304e46';
     polygon(
       c,
@@ -239,14 +239,14 @@ export class FlightView {
     c.strokeStyle = '#e2e8ccaa';
     c.setLineDash([3, 5]);
     c.beginPath();
-    c.moveTo(cx, padY - 1);
-    c.lineTo(cx, targetY);
+    c.moveTo(targetX, targetY + f.target.y * scale - 1);
+    c.lineTo(targetX, targetY);
     c.stroke();
     c.setLineDash([]);
     c.strokeStyle = '#214d4b99';
     c.lineWidth = 1;
     c.beginPath();
-    c.ellipse(cx, targetY, scale * 0.15, scale * 0.045, 0, 0, Math.PI * 2);
+    c.ellipse(targetX, targetY, scale * 0.15, scale * 0.045, 0, 0, Math.PI * 2);
     c.stroke();
     // Altitude ruler is in metres and rescales with the viewport.
     c.font = '11px ui-monospace, monospace';

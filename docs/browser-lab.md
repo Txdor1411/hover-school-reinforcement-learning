@@ -10,6 +10,16 @@
 
 Rookie and Hover are separate runs of the original hover task. V4 also observes heading and actual motor thrust and uses a different action mapping. Its curriculum includes pushes, tilted starts and drops. The three checkpoints show different capabilities and failure modes.
 
+## Three.js flight spaces and training archive
+
+This branch previews Wind Tunnel, Fjord Deck and Night Circuit. All three render the same ONNX-controlled flight. Use the arrow buttons to shift the hover target by 0.25 m, drag the view to orbit and press **Center camera** to restore its framing. The animated fans, water and circuit lights are scenery. The measured side gust comes from the flight simulator.
+
+The archive replays recorded TensorBoard summaries. The hover run contributed 114 paired target-error and speed measurements from steps 92,160 through 150,016. Recovery V4 contributed 1,459 paired pass-rate and lesson measurements through step 2,998,272. Dotted vertical lines mark changes of lesson. Held-out trial results are reported separately below. **Fly final policy** loads the run's saved final checkpoint regardless of the chart cursor.
+
+To refresh the bundled data with the ML-Agents Python environment, run `python training/unity/export_web_history.py <path-to-artifacts/unity>`. The archive includes the source run names and scalar tags.
+
+Visual references include NASA's flow-visualization experiments, the cantilever at Stegastein and the Drone Champions League's illuminated aircraft and tracks. [NASA Glenn](https://www.grc.nasa.gov/www/K-12/airplane/tunvsmoke.html) · [Norwegian Scenic Routes](https://www.nasjonaleturistveger.no/en/our-designers2/architects/todd-saunders-og-tommie-wilhelmsen/) · [Drone Champions League](https://dronechampionsleague.com/game/game-features/)
+
 ## Running locally
 
 Install Node 24, then run these commands from the repository root.
