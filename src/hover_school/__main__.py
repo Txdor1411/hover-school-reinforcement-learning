@@ -1,4 +1,4 @@
-"""Check the development environment without claiming a trained flight policy."""
+"""Check the Python development environment and its numerical dependencies."""
 
 import argparse
 import json
@@ -21,7 +21,7 @@ def doctor(require_ml: bool = False) -> int:
         "platform": platform.system(),
         "packages": packages,
         "ml_smoke_check": "not installed",
-        "flight_policy": "not implemented",
+        "flight_policy": "tested separately by npm run check:flight in web/",
     }
     if all(packages.values()):
         try:

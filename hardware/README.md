@@ -1,5 +1,5 @@
 # Physical quadcopter
 
-This directory will hold the custom aircraft's interface specification and public build documentation. Hardware details have not been supplied yet.
+Team CodeBlooded assembled the quadcopter and won the Junior category at PoliHack in Cluj-Napoca. The [build page](https://txdor1411.github.io/hover-school-reinforcement-learning/build.html) lists the frame, motors, control stack and battery and shows an outdoor flight.
 
-Record sensor sources, state estimation, command units and frames, lower-level control responsibilities, communication delay, command limits, timeout/failsafe behavior, and staged test evidence. Do not claim sim-to-real transfer from scripted or manually flown footage.
+The learned pilots have been evaluated in simulation. Their interface to the physical flight controller and their performance on the aircraft remain open.

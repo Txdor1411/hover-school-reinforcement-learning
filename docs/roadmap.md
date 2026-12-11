@@ -15,7 +15,8 @@
 - [x] Evaluate held-out initial conditions and save [per-trial results](browser-lab.md#unity-evidence).
 - [x] Run deterministic ONNX policies in the browser and validate the closed loop.
 - [x] Add checkpoint selection, a side gust and the flight log.
-- [ ] Validate the custom aircraft interface and document the actual physical milestone.
+- [x] Document the team-built quadcopter and its outdoor flight.
+- [ ] Validate the learned-policy interface to the physical flight controller.
 
 Aim to finish submission checks by December 13, 2026. Recheck the [official Northern Challenge requirements](https://fjording.hackclub.com/hackathon) before submitting.
 

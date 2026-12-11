@@ -2,9 +2,13 @@
 
 **A small flight school for a neural network.**
 
-[**Play the flight lab →**](https://txdor1411.github.io/hover-school-reinforcement-learning/)
+[**Visit Hover Flight School**](https://txdor1411.github.io/hover-school-reinforcement-learning/) · [Fly the fjord yourself](https://txdor1411.github.io/hover-school-reinforcement-learning/fjord.html) · [Test the trained pilots](https://txdor1411.github.io/hover-school-reinforcement-learning/lab.html)
 
 Choose one of three trained neural pilots, send a side gust and measure how long it takes to settle back into a two-metre hover. The network runs in your browser and independently commands four simulated motors. The original hover policy averaged 3.94 cm from the target across 100 still-air Unity trials. The later recovery policy stayed airborne in 57 of 60 Unity trials and passed the final hover test in 14. [Read the methods and per-trial results](docs/browser-lab.md).
+
+On the flight deck, choose **Hover** and press **Send gust**. Switch to **Recovery V4** to try the same disturbance with a different policy. In the fjord, select **Take off** to fly with the keyboard or touch controls.
+
+The [preprint](https://txdor1411.github.io/hover-school-reinforcement-learning/paper.html) reports the simulation results. The [build and flight footage](https://txdor1411.github.io/hover-school-reinforcement-learning/build.html) show the physical aircraft Team CodeBlooded built for PoliHack. The Unity scenes and agent scripts are in the [training project](https://github.com/Txdor1411/Polihack-2026-V2/tree/83faa13e06c729c12d087ca9e3b95ae15bf50459/unity/HoverSchool/Assets/HoverSchool).
 
 ## Get started
 

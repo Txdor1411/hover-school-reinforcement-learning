@@ -12,7 +12,7 @@ Rookie and Hover are separate runs of the original hover task. V4 also observes 
 
 ## Three.js flight spaces and training archive
 
-This branch previews Wind Tunnel, Fjord Deck and Night Circuit. All three render the same ONNX-controlled flight. Use the arrow buttons to shift the hover target by 0.25 m, drag the view to orbit and press **Center camera** to restore its framing. The animated fans, water and circuit lights are scenery. The measured side gust comes from the flight simulator.
+Wind Tunnel, Fjord Deck and Night Circuit all render the same ONNX-controlled flight. Use the arrow buttons to shift the hover target by 0.25 m, drag the view to orbit and press **Center camera** to restore its framing. The animated fans, water and circuit lights are scenery. The measured side gust comes from the flight simulator.
 
 The archive replays recorded TensorBoard summaries. The hover run contributed 114 paired target-error and speed measurements from steps 92,160 through 150,016. Recovery V4 contributed 1,459 paired pass-rate and lesson measurements through step 2,998,272. Dotted vertical lines mark changes of lesson. Held-out trial results are reported separately below. **Fly final policy** loads the run's saved final checkpoint regardless of the chart cursor.
 

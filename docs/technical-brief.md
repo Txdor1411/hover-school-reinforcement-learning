@@ -14,4 +14,4 @@ Motor order is front-left, front-right, back-right, back-left. The browser model
 
 The compact browser graphs retain the learned weights. The [export script](../training/unity/export_web_models.py) extracts the deterministic output and generates reference actions from the original ONNX files, given access to the saved run archive. The packaged models and reference fixture are sufficient to build and check this release.
 
-The custom physical quadcopter has no verified real-flight result. Its sensor calibration and flight-controller interface remain open.
+The [courtyard footage](https://txdor1411.github.io/hover-school-reinforcement-learning/build.html#flight-footage) shows the team's physical quadcopter in flight. All learned-policy measurements come from simulation. Calibration and integration of the policies with the flight controller remain open.
