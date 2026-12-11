@@ -214,6 +214,18 @@ for (const button of moves)
     flight.quietTicks = 0;
     paint();
   };
+const archivePanel = element<HTMLDetailsElement>('training');
+function openLinkedArchive() {
+  if (location.hash === '#training') archivePanel.open = true;
+}
+window.addEventListener('hashchange', openLinkedArchive);
+document.querySelector('a[href="#training"]')?.addEventListener('click', () => {
+  archivePanel.open = true;
+});
+archivePanel.addEventListener('toggle', () => {
+  if (archivePanel.open) redrawArchive();
+});
+openLinkedArchive();
 const initial = new URLSearchParams(location.search).get('space');
 selectSpace(initial === 'fjord' || initial === 'circuit' ? initial : 'tunnel');
 void start('hover', !reduced.matches);

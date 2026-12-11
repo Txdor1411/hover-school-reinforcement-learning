@@ -681,3 +681,10 @@ body[data-theme='fjord'] .enter-fjord {
   display:block; pointer-events:auto; background:#245448; color:#fff;
   padding:6px 9px; border-radius:5px; font:inherit; text-decoration:none;
 }
+
+.target-tools{border-block-end:0;margin:16px 0 0;padding:13px 0 0;font-size:.86rem}
+.target-tools .tool-title{justify-content:flex-end}
+.archive-panel{margin-top:24px;padding:18px 0}
+.archive-panel>summary{font-size:1.2rem;letter-spacing:-.03em}
+.archive-panel .section-head{margin:8px 0 14px}
+#log{border-top:0;margin-top:0}

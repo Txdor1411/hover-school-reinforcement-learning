@@ -235,9 +235,9 @@ function openWorld(renderer: T.WebGLRenderer) {
         ? 'You landed at every destination.'
         : flight.grounded
           ? flight.location === 0
-            ? 'Lift off from the dock and land on the marked pads.'
+            ? 'Land on the marked pads.'
             : 'Take off to visit another landing site.'
-          : 'Follow the chart. Hold descend over a pad to land.';
+          : 'Hold descend over a pad to land.';
     paintMap(flight, Number(destination.value));
   }
   function resize() {

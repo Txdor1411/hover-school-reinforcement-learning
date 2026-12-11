@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A Hover School preprint reporting 100 still-air hover trials, 60 disturbance-recovery trials and a browser replication check."
+    />
+    <meta name="author" content="Hover School project" />
+    <meta name="theme-color" content="#f5f4ed" />
+    <title>
+      Hover accuracy and recovery in a simulated quadcopter | Hover School
+    </title>
+    <link rel="stylesheet" href="/src/paper.css" />
+  </head>
+  <body>
+    <header class="mast">
+      <a href="./" class="home">↖ Hover School</a>
+      <nav aria-label="Manuscript navigation">
+        <a href="./lab.html">Flight lab</a
+        ><a href="./hover-school-preprint.pdf" class="pdf" download
+          >Download PDF ↓</a
+        >
+      </nav>
+    </header>
+    <main>
+      <article aria-labelledby="paper-title">
+        <section class="sheet">
+          <p class="edition">
+            Research preprint · Version 1 · 11 December 2026
+          </p>
+          <h1 id="paper-title">
+            Hover accuracy and recovery in a simulated quadcopter
+          </h1>
+          <p class="byline">
+            Hover School project <span>·</span> Unreviewed manuscript
+          </p>
+          <section class="abstract" aria-labelledby="abstract">
+            <h2 id="abstract">Abstract</h2>
+            <p>
+              How precisely can a learned quadcopter hold position, and how
+              often can it settle after a disturbance? We evaluated two frozen
+              neural policies trained by proximal policy optimization. In 100
+              still-air Unity trials, the Hover policy completed every 15-second
+              flight and averaged 3.94 cm from a two-metre target. In a separate
+              six-stage Unity evaluation, the Recovery V4 policy reached the
+              time limit in 57 of 60 trials. Only 14 met all seven position,
+              velocity and attitude criteria in the final five seconds. At the
+              two highest stages, 17 of 20 flights reached the limit and none
+              passed. A browser implementation reproduced the exported policies’
+              actions on fixed test inputs. From one starting pose, Hover
+              re-entered and held a tight hover within 1.94 s of a side gust.
+              The experiments establish still-air precision for one checkpoint
+              and expose a gap between staying airborne and regaining stable
+              flight for the recovery checkpoint.
+            </p>
+          </section>
+          <h2>1. Introduction</h2>
+          <p>
+            A quadcopter can stay aloft while drifting away from its target or
+            turning away from its commanded heading. An evaluation that ends
+            with the aircraft still airborne can therefore conceal a control
+            failure. We ask how the answer changes when we measure position
+            error throughout a quiet flight and require position, speed and
+            attitude to settle together after a challenging start.
+          </p>
+          <p>
+            Hwangbo and colleagues demonstrated learned control of a quadrotor
+            in simulation and on hardware [1]. Our question is narrower. We
+            study two saved controllers in a project-built Unity environment and
+            examine what carries over to a browser simulation. The project
+            implements its flight tasks and browser dynamics from scratch, uses
+            Unity ML-Agents [2] for training, and uses an attributed F450 frame
+            for the visual model. The reported outcomes are simulation
+            measurements.
+          </p>
+        </section>
+
+        <section class="sheet">
+          <h2>2. Methods</h2>
+          <h3>Aircraft, observations and learning</h3>
+          <p>
+            Both policies received simulated aircraft state and issued four
+            continuous motor commands. Hover used 16 normalized inputs
+            describing displacement from target, velocity, up direction, angular
+            velocity and the previous four commands. Its actions adjusted motor
+            commands around hover throttle. Recovery V4 used 23 inputs, adding
+            the target heading direction in body coordinates and four current
+            motor thrust fractions. Its outputs requested thrust offsets around
+            hover force, which the simulator converted to motor commands.
+          </p>
+          <p>
+            Both runs used proximal policy optimization (PPO) [3]. Hover
+            rewarded proximity, upright attitude and low speed. Recovery V4
+            rewarded an upright approach with braking near the target and
+            penalized heading error, rotation and abrupt thrust changes. Both
+            configurations used three optimization epochs per update and a
+            generalized advantage estimation parameter of 0.95.
+          </p>
+          <table>
+            <caption>
+              Table 1. Training configurations and evaluated checkpoints.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Setting</th>
+                <th scope="col">Hover</th>
+                <th scope="col">Recovery V4</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Checkpoint step</th>
+                <td>150,095</td>
+                <td>3,000,249</td>
+              </tr>
+              <tr>
+                <th scope="row">Hidden layers × units</th>
+                <td>2 × 128</td>
+                <td>3 × 128</td>
+              </tr>
+              <tr>
+                <th scope="row">Batch / buffer</th>
+                <td>128 / 2,048</td>
+                <td>256 / 4,096</td>
+              </tr>
+              <tr>
+                <th scope="row">Learning rate</th>
+                <td>0.00030</td>
+                <td>0.00015</td>
+              </tr>
+              <tr>
+                <th scope="row">PPO clip / discount</th>
+                <td>0.20 / 0.990</td>
+                <td>0.15 / 0.995</td>
+              </tr>
+            </tbody>
+          </table>
+          <h3>Frozen-policy evaluation</h3>
+          <p>
+            Hover flew 25 still-air trials per reset seed (1001–1004). Each
+            trial lasted up to 15 s with a target altitude of 2 m. Actions were
+            sampled from the policy. At approximately 25 Hz we measured the
+            three-dimensional distance to the target, excluding the initial
+            reset observation. We averaged distance within each flight, then
+            averaged the flight means. A tight-hover sample required distance
+            ≤15 cm and speed ≤0.10 m/s.
+          </p>
+          <p>
+            Recovery V4 used deterministic mean actions. Two seeds (4111 and
+            4112) each contributed five trials at each of six curriculum stages.
+            The first two stages lasted up to 20 s and the remaining four up to
+            30 s. Later stages retained the curriculum’s 20% chance of drawing
+            an easier start. Each trial counted under its assigned stage,
+            including short failures.
+          </p>
+          <p>
+            To pass, a flight had to reach its time limit and meet all criteria
+            in the last 125 observations (5 s). Maximum distance had to stay
+            within 0.35 m. At least 80% of samples had to satisfy both distance
+            ≤0.25 m and speed ≤0.25 m/s. The other limits were root-mean-square
+            (RMS) speed ≤0.20 m/s, peak-to-peak altitude error ≤0.25 m, maximum
+            tilt ≤12°, mean heading error ≤10° and RMS angular speed ≤0.35
+            rad/s.
+          </p>
+        </section>
+
+        <section class="sheet">
+          <h2>3. Unity results</h2>
+          <h3>Still-air hover</h3>
+          <p>
+            All 100 flights reached 15 s. The median flight’s mean target
+            distance was 3.91 cm (interquartile range 3.47–4.43 cm). Individual
+            flight means ranged from 2.60 to 6.03 cm. The largest instantaneous
+            distance was 18.05 cm. Averaged across flights, 97.95% of samples
+            met the tight-hover criterion. Average speed was 0.043 m/s.
+          </p>
+          <figure>
+            <img
+              src="./src/assets/hover-error.svg"
+              width="660"
+              height="200"
+              alt="Four rows of 25 flight means, one row per seed. Points cluster near 4 cm in every row. The overall range is 2.60 to 6.03 cm."
+            />
+            <figcaption>
+              <strong>Figure 1.</strong> Mean target distance for each still-air
+              flight. Each dot is one trial. Vertical offsets separate
+              overlapping points. A short vertical line marks the median for
+              each seed.
+            </figcaption>
+          </figure>
+          <h3>Recovery across the curriculum</h3>
+          <p>
+            Of the 57 flights that reached the time limit, 43 missed at least
+            one settling criterion. Each evaluation seed contributed seven
+            passes across its 30 flights. The large-attitude stage shows the
+            distinction particularly clearly. All ten flights lasted 30 s, yet
+            none met the settling criteria.
+          </p>
+          <table>
+            <caption>
+              Table 2. Recovery V4 outcomes by assigned stage. Ten trials per
+              stage. Distance is the average of the per-flight mean distances,
+              including early terminations.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Stage</th>
+                <th scope="col">Reached limit</th>
+                <th scope="col">Passed</th>
+                <th scope="col">Distance (m)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Quiet hover</th>
+                <td>10/10</td>
+                <td>6/10</td>
+                <td>0.226</td>
+              </tr>
+              <tr>
+                <th scope="row">Vertical braking</th>
+                <td>10/10</td>
+                <td>3/10</td>
+                <td>0.238</td>
+              </tr>
+              <tr>
+                <th scope="row">Small pushes</th>
+                <td>10/10</td>
+                <td>4/10</td>
+                <td>0.238</td>
+              </tr>
+              <tr>
+                <th scope="row">Tilt and position</th>
+                <td>10/10</td>
+                <td>1/10</td>
+                <td>0.282</td>
+              </tr>
+              <tr>
+                <th scope="row">Large attitude</th>
+                <td>10/10</td>
+                <td>0/10</td>
+                <td>0.693</td>
+              </tr>
+              <tr>
+                <th scope="row">Full orientation</th>
+                <td>7/10</td>
+                <td>0/10</td>
+                <td>2.433</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row">All stages</th>
+                <td>57/60</td>
+                <td>14/60</td>
+                <td>—</td>
+              </tr>
+            </tfoot>
+          </table>
+        </section>
+
+        <section class="sheet">
+          <h2>4. Browser verification</h2>
+          <p>
+            The browser runs the saved networks and their observation
+            normalization in ONNX Runtime Web. It updates motor commands at 25
+            Hz and integrates position and quaternion attitude at 50 Hz. The
+            model assumes a mass of 0.80 kg and a motor time constant of 0.08 s.
+            Its integration and collision handling differ from Unity PhysX.
+          </p>
+          <p>
+            We compared four browser outputs with the original ONNX graph on 12
+            fixed observation vectors per checkpoint. The largest absolute
+            action difference was below 10<sup>−6</sup> across Hover, Recovery
+            V4 and an early 9,972-step policy from a separate hover run. This
+            checks action export at the sampled inputs. Closed-loop behavior
+            also depends on the evolving simulated state.
+          </p>
+          <p>
+            Each of the three checkpoints flew twice from the same pose, once in
+            still air and once with a 2 N horizontal pulse lasting 0.20 s,
+            starting at 3.00 s. The initial offset from the target was (0.08, 0.06, −0.07) m with a small tilt, and the trial horizon was 15 s. The early policy made ground contact at 4.04 s in still air and at 4.06 s in the gust trial. Hover averaged 3.87
+            cm from target without the pulse and 6.67 cm with it. Recovery was
+            timed from pulse onset until the aircraft had spent 0.50 s
+            continuously within 15 cm at a speed ≤0.10 m/s. Hover met that
+            condition after 1.94 s. Recovery V4 stayed aloft in both trials,
+            with mean errors of 22.17 and 22.57 cm respectively, and did not
+            meet the gust criterion by 15 s.
+          </p>
+          <h2>5. Interpretation and limits</h2>
+          <p>
+            These checkpoints support two different conclusions. Hover held a
+            nearby target precisely under its still-air test distribution.
+            Recovery V4 often kept flying through difficult starts, but stable
+            terminal control was uncommon at the two highest stages. Reporting
+            both counts preserves a distinction that survival alone would hide.
+          </p>
+          <p>
+            The policies differed in observations, actions, rewards and
+            evaluation protocols. These data cannot isolate the effect of longer
+            training or of adding a curriculum. The Unity trials used four and
+            two reset seeds respectively, with one trained checkpoint per task.
+            The browser gust comparison used one pose and one pulse direction. A
+            matched comparison against a conventional controller, repeat
+            training runs and physical flight tests remain open. The interactive
+            fjord uses a manual flight controller and contributes no evaluation
+            trials.
+          </p>
+          <h3>Data and reproducibility</h3>
+          <p>
+            The frozen evaluation records include checkpoint hashes, seeds and
+            episode summaries. To repeat the browser check from revision
+            <code>f9aee49</code>, run <code>npm ci</code>,
+            <code>npx playwright install chromium --only-shell</code> and
+            <code>npm run check:flight</code> in <code>web/</code> using Node
+            24.
+            <a
+              href="https://github.com/Txdor1411/hover-school-reinforcement-learning/blob/f9aee49a197e8e90b32a84f6953083e4364d0f82/docs/results/hover-150095.json"
+              >Hover trials</a
+            >
+            ·
+            <a
+              href="https://github.com/Txdor1411/hover-school-reinforcement-learning/blob/f9aee49a197e8e90b32a84f6953083e4364d0f82/docs/results/recovery-v4-3000249.json"
+              >Recovery trials</a
+            >
+            ·
+            <a
+              href="https://github.com/Txdor1411/hover-school-reinforcement-learning/tree/f9aee49a197e8e90b32a84f6953083e4364d0f82/configs/unity"
+              >PPO settings</a
+            >
+            ·
+            <a
+              href="https://github.com/Txdor1411/hover-school-reinforcement-learning/blob/f9aee49a197e8e90b32a84f6953083e4364d0f82/web/checks/flight.mjs"
+              >Browser check</a
+            >
+          </p>
+          <p class="contributions">OpenAI Codex assisted with the browser implementation, evaluation checks and manuscript drafting.</p>
+          <h3>References</h3>
+          <ol class="refs">
+            <li>
+              Hwangbo J, Sa I, Siegwart R, Hutter M. Control of a Quadrotor with
+              Reinforcement Learning. 2017.
+              <a href="https://arxiv.org/abs/1707.05110">arXiv:1707.05110</a>.
+            </li>
+            <li>
+              Juliani A, et al. Unity: A General Platform for Intelligent
+              Agents. 2018, revised 2020.
+              <a href="https://arxiv.org/abs/1809.02627">arXiv:1809.02627</a>.
+            </li>
+            <li>
+              Schulman J, Wolski F, Dhariwal P, Radford A, Klimov O. Proximal
+              Policy Optimization Algorithms. 2017.
+              <a href="https://arxiv.org/abs/1707.06347">arXiv:1707.06347</a>.
+            </li>
+          </ol>
+        </section>
+      </article>
+    </main>
+    <footer>
+      <a class="home" href="./">↖ Hover School</a
+      ><a class="pdf" href="./hover-school-preprint.pdf" download
+        >Download PDF ↓</a
+      >
+    </footer>
+  </body>
+</html>

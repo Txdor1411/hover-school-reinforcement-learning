@@ -30,6 +30,37 @@ try {
     .getByRole('heading', { name: /Welcome to.*Hover Flight.*School/i })
     .waitFor();
   await mobile.locator('.dispatch.loaded').waitFor();
+  const demo = mobile.getByRole('link', { name: 'Straight to demo' });
+  assert.equal(
+    new URL(await demo.getAttribute('href'), url).pathname,
+    '/hover-school/fjord.html',
+  );
+  const paper = mobile.getByRole('link', { name: 'Study results / Paper' });
+  await paper.click();
+  await mobile
+    .getByRole('heading', {
+      name: 'Hover accuracy and recovery in a simulated quadcopter',
+    })
+    .waitFor();
+  assert.ok(
+    await mobile
+      .locator('figure img')
+      .evaluate((img) => img.complete && img.naturalWidth > 0),
+  );
+  assert.ok(
+    await mobile.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  );
+  const pdf = await mobile.request.get(
+    new URL(
+      await mobile.locator('.mast .pdf').getAttribute('href'),
+      mobile.url(),
+    ).href,
+  );
+  assert.equal((await pdf.body()).subarray(0, 5).toString(), '%PDF-');
+  await mobile.goto(url);
+  await mobile.locator('.dispatch.loaded').waitFor();
   const motion = mobile.locator('#motion');
   assert.equal(await motion.getAttribute('aria-pressed'), 'true');
   await motion.click();
@@ -75,6 +106,11 @@ try {
         document.querySelector('#clock').textContent !== '00:00.0',
     );
   }
+  assert.equal(
+    await mobile.locator('.target-tools').getAttribute('open'),
+    null,
+  );
+  await mobile.getByText('Move target', { exact: true }).click();
   await mobile.getByRole('button', { name: 'Move target right' }).click();
   assert.match(await mobile.locator('#target-pos').innerText(), /X 0.25 m/);
   await mobile.getByRole('button', { name: 'Pause', exact: true }).click();
@@ -85,6 +121,8 @@ try {
     assert.equal(await mobile.locator('#clock').innerText(), frozen);
     assert.match(await mobile.locator('#target-pos').innerText(), /X 0.25 m/);
   }
+  assert.equal(await mobile.locator('#training').getAttribute('open'), null);
+  await mobile.locator('#training > summary').click();
   await mobile.locator('[data-run=v4]').click();
   assert.equal(await mobile.locator('#aux').innerText(), 'Full orientation');
   await mobile.locator('#step').fill('0');

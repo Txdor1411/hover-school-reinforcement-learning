@@ -381,3 +381,8 @@ select:focus-visible {
     display: none;
   }
 }
+
+.map-disclosure>summary{cursor:pointer;font-size:12px;font-weight:700}
+.map-disclosure{margin-bottom:5px}
+.chart label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media (max-width:680px){.chart{width:128px}}

@@ -31,14 +31,16 @@
         ><output id="flight-state" aria-live="polite">Loading world…</output>
       </div>
       <section class="chart" aria-label="Navigation chart">
-        <div class="map-title">Fjord chart <span>N ↑</span></div>
-        <canvas
-          id="map"
-          width="270"
-          height="270"
-          aria-label="Top-down terrain chart showing your aircraft and the landing sites"
-        ></canvas
-        ><label for="destination">Destination</label
+        <details class="map-disclosure">
+          <summary>Navigation chart</summary>
+          <canvas
+            id="map"
+            width="270"
+            height="270"
+            aria-label="Top-down terrain chart showing your aircraft and the landing sites"
+          ></canvas>
+        </details>
+        <label for="destination">Destination</label
         ><select id="destination"></select
         ><output id="range"></output>
       </section>
@@ -46,9 +48,7 @@
         <div class="controls">
           <div>
             <h1>Fly the fjord</h1>
-            <p id="brief">
-              Lift off from the dock and land on the marked pads.
-            </p>
+            <p id="brief">Land on the marked pads.</p>
           </div>
           <div class="actions">
             <button id="launch" disabled>Take off</button

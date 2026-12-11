@@ -20,7 +20,6 @@
         >
         <nav aria-label="Main">
           <a href="./fjord.html">Fly the fjord ↗</a
-          ><a href="#lab">Flight deck</a
           ><a href="#training">Training archive</a>
         </nav>
       </div>
@@ -30,10 +29,7 @@
         <div class="title-row">
           <div>
             <h1 id="heading">Flight deck</h1>
-            <p>
-              Fly a trained quadcopter, or
-              <a href="./fjord.html">take the controls in the 3D fjord</a>.
-            </p>
+            <p>Choose a pilot and send a gust to test its hover.</p>
           </div>
           <div class="spaces" role="group" aria-label="Flight space">
             <button data-space="tunnel" aria-pressed="true">
@@ -98,9 +94,23 @@
               <option value="recovery">Recovery V4 · 3,000,249 steps</option>
             </select>
             <p id="pilot-note">The original still-air hover checkpoint.</p>
-            <div class="tool-group">
+            <div class="tool-group gust-group">
               <div class="tool-title">
-                <h3>Move target</h3>
+                <h3>Side gust</h3>
+                <span>2 N · 0.20 s</span>
+              </div>
+              <button id="gust" class="primary" disabled>
+                Send gust <span aria-hidden="true">→</span>
+              </button>
+              <output id="outcome" aria-live="polite">Ready for a gust</output>
+            </div>
+            <div class="secondary">
+              <button id="play" disabled>Pause</button
+              ><button id="reset" disabled>Reset flight</button>
+            </div>
+            <details class="target-tools">
+              <summary>Move target</summary>
+              <div class="tool-title">
                 <span>0.25 m / tap</span>
               </div>
               <div class="steer">
@@ -126,73 +136,61 @@
                 </div>
                 <output id="target-pos">X 0.00 m<br />Z 0.00 m</output>
               </div>
-            </div>
-            <div class="tool-group gust-group">
-              <div class="tool-title">
-                <h3>Side gust</h3>
-                <span>2 N · 0.20 s</span>
-              </div>
-              <button id="gust" class="primary" disabled>
-                Send gust <span aria-hidden="true">→</span>
-              </button>
-              <output id="outcome" aria-live="polite">Ready for a gust</output>
-            </div>
-            <div class="secondary">
-              <button id="play" disabled>Pause</button
-              ><button id="reset" disabled>Reset flight</button>
-            </div>
+            </details>
           </aside>
         </div>
       </section>
-      <section id="training" aria-labelledby="training-title">
-        <div class="section-head">
-          <div>
-            <h2 id="training-title">Training archive</h2>
-            <p>
-              Scrub the recorded PPO training summaries to see how each policy
-              learned.
-            </p>
-          </div>
-          <div class="run-switch" role="group" aria-label="Recorded run">
-            <button data-run="hover" aria-pressed="true">Hover</button
-            ><button data-run="v4" aria-pressed="false">Recovery V4</button>
-          </div>
-        </div>
-        <div class="archive">
-          <div class="plot">
-            <div class="plot-title">
-              <h3 id="metric-title">Mean target error</h3>
-              <span id="metric-unit">cm</span>
+      <details class="archive-panel" id="training">
+        <summary id="training-title">Training archive</summary>
+        <div class="archive-content">
+          <div class="section-head">
+            <div>
+              <p>
+                Scrub the recorded PPO training summaries to see how each policy
+                learned.
+              </p>
             </div>
-            <canvas
-              id="curve"
-              role="img"
-              aria-label="Recorded training history. Use the slider to inspect each logged measurement."
-            ></canvas>
-            <div class="playback">
-              <button id="replay">Replay history</button
-              ><label class="sr" for="step">Training summary</label
-              ><input id="step" type="range" min="0" max="1" value="1" />
+            <div class="run-switch" role="group" aria-label="Recorded run">
+              <button data-run="hover" aria-pressed="true">Hover</button
+              ><button data-run="v4" aria-pressed="false">Recovery V4</button>
             </div>
           </div>
-          <div class="detail">
-            <span class="label">Training step</span
-            ><strong id="step-value">—</strong>
-            <dl>
-              <div>
-                <dt id="measure-label">Target error</dt>
-                <dd id="measure">—</dd>
+          <div class="archive">
+            <div class="plot">
+              <div class="plot-title">
+                <h3 id="metric-title">Mean target error</h3>
+                <span id="metric-unit">cm</span>
               </div>
-              <div>
-                <dt id="aux-label">Speed</dt>
-                <dd id="aux">—</dd>
+              <canvas
+                id="curve"
+                role="img"
+                aria-label="Recorded training history. Use the slider to inspect each logged measurement."
+              ></canvas>
+              <div class="playback">
+                <button id="replay">Replay history</button
+                ><label class="sr" for="step">Training summary</label
+                ><input id="step" type="range" min="0" max="1" value="1" />
               </div>
-            </dl>
-            <p id="run-note"></p>
-            <button id="fly-record">Fly saved checkpoint ↑</button>
+            </div>
+            <div class="detail">
+              <span class="label">Training step</span
+              ><strong id="step-value">—</strong>
+              <dl>
+                <div>
+                  <dt id="measure-label">Target error</dt>
+                  <dd id="measure">—</dd>
+                </div>
+                <div>
+                  <dt id="aux-label">Speed</dt>
+                  <dd id="aux">—</dd>
+                </div>
+              </dl>
+              <p id="run-note"></p>
+              <button id="fly-record">Fly saved checkpoint ↑</button>
+            </div>
           </div>
         </div>
-      </section>
+      </details>
       <details id="log">
         <summary>Methods &amp; held-out results</summary>
         <div class="method">
@@ -215,10 +213,7 @@
             scrubber controls the chart. The physical aircraft has yet to
             complete a verified flight.
           </p>
-          <a
-            href="https://github.com/Txdor1411/hover-school-reinforcement-learning/blob/main/docs/browser-lab.md"
-            >Methods and per-trial data ↗</a
-          >
+          <a href="./paper.html">Read the study and view the trial data →</a>
         </div>
       </details>
     </main>

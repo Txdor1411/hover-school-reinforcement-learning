@@ -516,3 +516,11 @@ footer > a:last-child {
     transform: translateY(25px);
   }
 }
+
+.intro p{max-width:34ch}
+.direct-demo,.paper-link{display:inline-flex;align-items:center;justify-content:center;gap:14px;border:1px solid currentColor;border-radius:4px;padding:10px 16px;font-weight:600}
+.direct-demo{margin-top:20px;background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.direct-demo:hover,.paper-link:hover{background:#374035;color:var(--paper)}
+.gateway-actions{display:flex;align-items:stretch;gap:10px;flex-shrink:0}.gateway-actions a{width:auto;white-space:nowrap;gap:12px;padding:15px 20px;font-size:clamp(16px,1.55vw,25px)}
+@media(max-width:900px){.gateway{align-items:flex-start;flex-direction:column}.gateway-actions{flex-wrap:wrap}}
+@media(max-width:450px){.gateway-actions a{padding:12px 13px}.direct-demo{margin-top:13px}}

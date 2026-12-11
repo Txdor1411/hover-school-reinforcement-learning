@@ -1,0 +1,300 @@
+@import '@fontsource/dm-sans/latin-400.css';
+@import '@fontsource/dm-sans/latin-600.css';
+@import '@fontsource/dm-sans/latin-700.css';
+
+:root {
+  color-scheme: light;
+  --ink: #1d2823;
+  --muted: #4a6055;
+  --rule: #cbd4cb;
+  --sans: 'DM Sans', Arial, sans-serif;
+  color: var(--ink);
+  background: #f7f6f0;
+  font:
+    18px/1.58 Georgia,
+    'Times New Roman',
+    serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+a {
+  color: #285d50;
+  text-underline-offset: 0.15em;
+}
+a:focus-visible {
+  outline: 3px solid #347da1;
+  outline-offset: 4px;
+}
+.mast,
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px clamp(16px, 5vw, 88px);
+  border-bottom: 1px solid var(--rule);
+  font: 600 0.85rem/1.3 var(--sans);
+}
+nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 3vw, 34px);
+}
+.mast a,
+footer a {
+  text-decoration: none;
+}
+.home {
+  color: var(--ink);
+  letter-spacing: -0.04em;
+  font-size: 1.05rem;
+}
+.pdf {
+  display: inline-block;
+  border-radius: 100px;
+  background: var(--ink);
+  color: white;
+  padding: 11px 18px;
+}
+.pdf:hover {
+  background: #30574a;
+}
+main {
+  width: min(100% - 40px, 765px);
+  margin: 60px auto 80px;
+}
+h1,
+h2,
+h3,
+.edition,
+.byline,
+table,
+figcaption,
+caption {
+  font-family: var(--sans);
+}
+h1 {
+  margin: 12px 0 18px;
+  max-width: 20ch;
+  font-size: clamp(2.5rem, 5.5vw, 4.65rem);
+  line-height: 1.02;
+  letter-spacing: -0.065em;
+}
+h2 {
+  margin: 1.35em 0 0.45em;
+  font-size: 1.72rem;
+  line-height: 1.16;
+  letter-spacing: -0.048em;
+}
+h3 {
+  margin: 1.35em 0 0.42em;
+  font-size: 1.14rem;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+}
+p {
+  margin: 0.68em 0;
+}
+.edition {
+  margin: 0;
+  color: #934124;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.byline {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.byline span {
+  margin: 0 0.35em;
+}
+.abstract {
+  padding: 0 0 1.35em;
+  margin: 1.8em 0;
+  border-top: 2px solid #44685a;
+  border-bottom: 1px solid var(--rule);
+}
+.abstract h2 {
+  font-size: 1.16rem;
+}
+.abstract p {
+  margin-bottom: 0;
+}
+.sheet + .sheet {
+  border-top: 1px solid var(--rule);
+  margin-top: 2.4em;
+}
+table {
+  width: 100%;
+  margin: 1.35em 0;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+th,
+td {
+  padding: 0.5em 0.35em;
+  border-bottom: 1px solid var(--rule);
+  text-align: right;
+}
+th:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+tbody th {
+  font-weight: 400;
+}
+thead {
+  border-top: 1.5px solid #4a665a;
+  background: #e9eee7;
+}
+tfoot {
+  font-weight: 700;
+}
+figure {
+  margin: 1.5em 0;
+}
+figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+caption,
+figcaption {
+  text-align: left;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.42;
+}
+caption {
+  padding-bottom: 0.6em;
+}
+figcaption {
+  margin-top: 0.6em;
+}
+code {
+  font-size: 0.86em;
+  overflow-wrap: anywhere;
+}
+.contributions { font-size: .88em; color: var(--muted); }
+.refs {
+  padding-left: 1.5em;
+  font-size: 0.9em;
+}
+.refs li {
+  margin: 0.4em 0;
+}
+footer {
+  border-top: 1px solid var(--rule);
+  border-bottom: 0;
+}
+@media (max-width: 500px) {
+  :root {
+    font-size: 16px;
+  }
+  main {
+    margin-top: 36px;
+  }
+  table {
+    font-size: 0.79rem;
+  }
+  .mast .pdf {
+    padding: 9px 12px;
+  }
+}
+
+@page {
+  size: A4;
+  margin: 17mm 19mm 18mm;
+}
+@media print {
+  :root {
+    background: white;
+    color: #17241d;
+    font-size: 10.8pt;
+    line-height: 1.4;
+  }
+  * {
+    print-color-adjust: exact;
+  }
+  .mast,
+  footer {
+    display: none;
+  }
+  main {
+    margin: 0;
+    width: auto;
+  }
+  h1 {
+    margin: 6mm 0 4mm;
+    font-size: 37pt;
+    max-width: 19ch;
+  }
+  h2 {
+    font-size: 18pt;
+    margin-top: 7mm;
+  }
+  h3 {
+    font-size: 12pt;
+    margin-top: 4.8mm;
+  }
+  h2,
+  h3,
+  caption,
+  figcaption {
+    break-after: avoid;
+  }
+  .sheet + .sheet {
+    margin: 0;
+    border: 0;
+    break-before: page;
+  }
+  .sheet > h2:first-child {
+    margin-top: 0;
+  }
+  .edition {
+    font-size: 9pt;
+  }
+  .byline {
+    font-size: 10pt;
+  }
+  .abstract {
+    margin: 8mm 0;
+    padding-bottom: 5mm;
+  }
+  .abstract h2 {
+    margin-top: 4mm;
+  }
+  p {
+    orphans: 3;
+    widows: 3;
+  }
+  table,
+  figure {
+    break-inside: avoid;
+    margin: 4mm 0;
+  }
+  table {
+    font-size: 9.3pt;
+  }
+  th,
+  td {
+    padding: 0.35em;
+  }
+  figure img {
+    max-height: 49mm;
+    object-fit: contain;
+  }
+  caption,
+  figcaption {
+    font-size: 8.8pt;
+  }
+  .refs {
+    font-size: 9.6pt;
+  }
+}

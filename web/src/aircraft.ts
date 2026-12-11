@@ -2,9 +2,10 @@ import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { makeElectronics } from './electronics';
 import frameUrl from './assets/f450-frame.glb?url';
 
-// The CAD assembly includes the frame and legs. Motors and propellers are visual additions.
+// The CAD assembly includes the frame and legs. Motors, propellers and electronics are visual additions.
 let template: Promise<T.Group> | undefined;
 function loadFrame() {
   template ??= new GLTFLoader()
@@ -60,7 +61,7 @@ export function makeAircraft(redraw?: () => void) {
   const motorOffset = 0.4935 / Math.sqrt(8);
   const mounted = new T.Group();
   mounted.rotation.y = Math.PI;
-  body.add(mounted);
+  body.add(mounted, makeElectronics());
   const ready = loadFrame().then((frame) => {
     mounted.add(frame.clone(true));
     redraw?.();
