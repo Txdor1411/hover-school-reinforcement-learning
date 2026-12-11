@@ -65,6 +65,19 @@ try {
   );
   assert.match(await tex.text(), /\\documentclass\[/);
   await mobile.goto(url);
+  const portrait = mobile.locator('#team img');
+  await portrait.scrollIntoViewIfNeeded();
+  await portrait.evaluate((image) => image.decode());
+  assert.equal(await portrait.evaluate((image) => image.naturalWidth), 1440);
+  assert.equal(
+    new URL(
+      await mobile
+        .getByRole('link', { name: 'View full-size photo' })
+        .getAttribute('href'),
+      mobile.url(),
+    ).href,
+    await portrait.evaluate((image) => image.currentSrc),
+  );
   await mobile.getByRole('link', { name: 'Explore the build' }).click();
   await mobile.getByRole('heading', { name: 'The drone we built.' }).waitFor();
   assert.match(
