@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f4ed" />
+    <meta
+      name="description"
+      content="The team-built quadcopter that won the Junior category at Polihack Cluj-Napoca, its hardware and a flight inside the Hover School simulator."
+    />
+    <link rel="icon" type="image/svg+xml" href="./hover-school.svg" />
+    <link rel="stylesheet" href="/src/build.css" />
+    <title>The drone we built · Hover Flight School</title>
+  </head>
+  <body>
+    <header class="mast">
+      <a class="school-brand" href="./" aria-label="Hover Flight School home"
+        ><img src="./hover-school.svg" width="36" height="36" alt="" /><span
+          class="school-wordmark"
+          ><b>Hover</b><small>Flight School</small></span
+        ></a
+      >
+      <nav aria-label="Main">
+        <a href="./paper.html">Study results</a
+        ><a class="lab-link" href="./lab.html">Flight lab ↗</a>
+      </nav>
+    </header>
+    <main>
+      <section class="build-hero" aria-labelledby="build-title">
+        <div>
+          <h1 id="build-title">The drone<br />we built<span>.</span></h1>
+          <p>
+            Our team built a quadcopter with four printed arms. We took it to
+            Polihack Cluj-Napoca and won the Junior category.
+          </p>
+          <a class="build-link" href="#hardware"
+            >Inside the aircraft <span aria-hidden="true">↓</span></a
+          >
+        </div>
+        <figure class="build-model">
+          <img
+            src="./src/assets/frame-poster.webp"
+            width="820"
+            height="770"
+            alt="F450 simulator model viewed from above, with a strapped battery, controller stack and four motor arms"
+          />
+          <figcaption>F450 assembly <span>Simulator model</span></figcaption>
+        </figure>
+      </section>
+      <section id="hardware" class="hardware" aria-labelledby="hardware-title">
+        <div>
+          <h2 id="hardware-title">Inside the aircraft</h2>
+          <p>
+            We printed the four arms and assembled them with F450 centre plates.
+            Each arm carries a brushless motor and a propeller. A two-board
+            stack handles flight control and motor speed.
+          </p>
+        </div>
+        <dl>
+          <div>
+            <dt>Frame</dt>
+            <dd>F450 centre plates and four printed arms</dd>
+          </div>
+          <div>
+            <dt>Motors and propellers</dt>
+            <dd>Four 2212 920 KV motors and 1045 propellers</dd>
+          </div>
+          <div>
+            <dt>Control stack</dt>
+            <dd>MicoAir H743 V2 and 55 A AM32 speed controller</dd>
+          </div>
+          <div>
+            <dt>Battery</dt>
+            <dd>Gens Ace G-Tech Soaring 3S, 2200 mAh</dd>
+          </div>
+        </dl>
+      </section>
+      <section class="flight-story" aria-labelledby="flight-title">
+        <div class="action-copy">
+          <h2 id="flight-title">Over the fjord.</h2>
+          <p>
+            Watch the F450 leave the deck, cross the water and turn past the
+            lighthouse. You can fly the same route with the keyboard or touch
+            controls.
+          </p>
+          <a class="build-link" href="./fjord.html"
+            >Fly it yourself <span aria-hidden="true">↗</span></a
+          >
+        </div>
+        <figure class="action-film">
+          <video
+            controls
+            playsinline
+            preload="none"
+            poster="./src/assets/fjord-flight.webp"
+            width="960"
+            height="540"
+            aria-label="Simulator footage of the F450 flying from the deck past the lighthouse"
+          >
+            <source src="./src/assets/fjord-flight.mp4" type="video/mp4" />
+          </video>
+          <figcaption>
+            Fjord Deck <span>Manual flight in the simulator · 8 s</span>
+          </figcaption>
+        </figure>
+      </section>
+    </main>
+    <footer>
+      <a class="school-brand" href="./" aria-label="Hover Flight School home"
+        ><img src="./hover-school.svg" width="36" height="36" alt="" /><span
+          class="school-wordmark"
+          ><b>Hover</b><small>Flight School</small></span
+        ></a
+      ><a href="./model-credits.txt">Model credits</a>
+    </footer>
+  </body>
+</html>

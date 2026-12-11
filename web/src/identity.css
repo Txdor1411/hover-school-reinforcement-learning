@@ -1,0 +1,45 @@
+.school-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  flex: none;
+  color: inherit;
+  font-family: 'DM Sans', Arial, sans-serif;
+  text-decoration: none;
+}
+.school-brand:hover {
+  text-decoration: none;
+}
+.school-brand img {
+  display: block;
+  width: 36px;
+  height: 36px;
+  flex: none;
+}
+.school-wordmark {
+  display: grid;
+  gap: 3px;
+  text-align: left;
+}
+.school-wordmark b {
+  font-size: 19px;
+  line-height: 0.87;
+  letter-spacing: -0.065em;
+  font-weight: 700;
+}
+.school-wordmark small {
+  font-size: 8px;
+  line-height: 1;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+@media (max-width: 500px) {
+  .school-brand {
+    gap: 6px;
+  }
+  .school-brand img {
+    width: 32px;
+    height: 32px;
+  }
+}

@@ -1,6 +1,7 @@
 @import '@fontsource/dm-sans/latin-400.css';
 @import '@fontsource/dm-sans/latin-600.css';
 @import '@fontsource/dm-sans/latin-700.css';
+@import './identity.css';
 :root {
   font:
     15px 'DM Sans',
@@ -22,7 +23,6 @@ body {
 }
 header,
 footer,
-.brand,
 .controls,
 .actions,
 .instruments,
@@ -45,17 +45,8 @@ a {
   color: inherit;
   text-underline-offset: 3px;
 }
-.brand,
 .lab {
   text-decoration: none;
-}
-.brand {
-  gap: 9px;
-  font-size: 19px;
-  font-weight: 700;
-  letter-spacing: -0.06em;
-}
-.lab {
   margin-left: auto;
   font-size: 13px;
   font-weight: 700;
@@ -64,21 +55,6 @@ a {
   border-left: 1px solid #9faea7;
   padding-left: 22px;
   font-size: 14px;
-}
-.mark {
-  width: 24px;
-  height: 24px;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 2px;
-  transform: rotate(-12deg);
-}
-.mark i {
-  border: 3px solid #244e46;
-  border-radius: 50%;
-}
-.mark i:first-child {
-  border-color: #b74e29;
 }
 main {
   position: relative;
@@ -266,9 +242,7 @@ select:focus-visible {
   .page-title {
     padding-left: 10px;
   }
-  .brand {
-    font-size: 17px;
-  }
+
   .lab {
     font-size: 12px;
   }

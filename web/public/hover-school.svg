@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-labelledby="title">
+  <title id="title">Hover Flight School</title>
+  <path fill="#202820" d="M8 1h32l7 7v32a7 7 0 0 1-7 7H8a7 7 0 0 1-7-7V8a7 7 0 0 1 7-7Z"/>
+  <path fill="#f7f5eb" d="M15.5 10.5H23l-2 10h9.2l2-10h7.3L34 37.5h-7.4l2.2-10.9h-9.2l-2.2 10.9H10l5.5-27Z"/>
+  <path fill="#ff6741" d="m6 22 17-2.5 7.8 1-2.2 4.7-8.4 2.4L6 24.5Z"/>
+</svg>

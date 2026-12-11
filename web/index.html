@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="stylesheet" href="/src/welcome.css" />
     <meta name="theme-color" content="#f5f4ed" />
+    <link rel="icon" type="image/svg+xml" href="./hover-school.svg" />
     <title>Hover Flight School</title>
     <meta
       name="description"
@@ -13,8 +14,11 @@
   </head>
   <body>
     <header class="mast">
-      <a class="brand" href="./" aria-label="Hover School home"
-        ><span class="brand-mark" aria-hidden="true"></span>Hover School</a
+      <a class="school-brand" href="./" aria-label="Hover Flight School home"
+        ><img src="./hover-school.svg" width="36" height="36" alt="" /><span
+          class="school-wordmark"
+          ><b>Hover</b><small>Flight School</small></span
+        ></a
       >
       <nav aria-label="Main">
         <a href="#aircraft">Aircraft</a><a href="#flight-training">Training</a
@@ -136,10 +140,46 @@
           >
         </div>
       </section>
+      <section class="flight-story" aria-labelledby="action-title">
+        <div class="action-copy">
+          <h2 id="action-title">Drone in action.</h2>
+          <p>
+            We built a quadcopter and won the Junior category at Polihack
+            Cluj-Napoca with it. See what went into the build, then watch a
+            flight over our simulated fjord.
+          </p>
+          <a class="build-link" href="./build.html"
+            >Explore the build <span aria-hidden="true">→</span></a
+          >
+        </div>
+        <figure class="action-film">
+          <video
+            controls
+            playsinline
+            preload="none"
+            poster="./src/assets/fjord-flight.webp"
+            width="960"
+            height="540"
+            aria-label="Simulator footage of the F450 taking off and passing a lighthouse"
+          >
+            <source src="./src/assets/fjord-flight.mp4" type="video/mp4" />
+            <a href="./fjord.html">Open the flight simulator</a>
+          </video>
+          <figcaption>
+            Fjord Deck <span>Manual flight in the simulator · 8 s</span>
+          </figcaption>
+        </figure>
+      </section>
     </main>
     <footer>
-      <a class="brand" href="#welcome-title"
-        ><span class="brand-mark" aria-hidden="true"></span>Hover School</a
+      <a
+        class="school-brand"
+        href="#welcome-title"
+        aria-label="Hover Flight School home"
+        ><img src="./hover-school.svg" width="36" height="36" alt="" /><span
+          class="school-wordmark"
+          ><b>Hover</b><small>Flight School</small></span
+        ></a
       ><a href="./model-credits.txt">Model credits</a>
     </footer>
     <script type="module" src="/src/lab-entry.ts"></script>

@@ -1,0 +1,65 @@
+.flight-story {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.75fr) minmax(0, 1.25fr);
+  align-items: center;
+  gap: clamp(24px, 6vw, 92px);
+  padding: clamp(54px, 7vw, 112px) var(--edge);
+  background: #e7ece4;
+  color: #202820;
+}
+.action-copy h2,
+.hardware h2 {
+  margin: 0 0 0.36em;
+  font-size: clamp(40px, 5vw, 82px);
+  letter-spacing: -0.075em;
+  line-height: 0.96;
+}
+.action-copy p,
+.hardware p,
+.build-hero p {
+  max-width: 43ch;
+  line-height: 1.55;
+}
+.build-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 44px;
+  margin-top: 20px;
+  border-bottom: 1px solid currentColor;
+  font-weight: 700;
+}
+.build-link:hover {
+  color: #81502e;
+}
+.action-film {
+  margin: 0;
+  min-width: 0;
+}
+.action-film video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #25342e;
+}
+.action-film figcaption,
+.build-model figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding-top: 9px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.action-film figcaption span,
+.build-model figcaption span {
+  font-size: 12px;
+  font-weight: 400;
+}
+@media (max-width: 750px) {
+  .flight-story {
+    grid-template-columns: 1fr;
+  }
+}

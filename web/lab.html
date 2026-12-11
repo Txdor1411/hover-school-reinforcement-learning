@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f5f6f7" />
+    <link rel="icon" type="image/svg+xml" href="./hover-school.svg" />
     <title>Hover School · Flight spaces</title>
     <meta
       name="description"
@@ -13,14 +14,17 @@
   <body data-theme="tunnel">
     <header>
       <div class="wrap bar">
-        <a class="brand" href="./"
-          ><span class="mark" aria-hidden="true"
-            ><i></i><i></i><i></i><i></i></span
-          >Hover School</a
+        <a class="school-brand" href="./" aria-label="Hover Flight School home"
+          ><img src="./hover-school.svg" width="36" height="36" alt="" /><span
+            class="school-wordmark"
+            ><b>Hover</b><small>Flight School</small></span
+          ></a
         >
         <nav aria-label="Main">
-          <a href="./fjord.html">Fly the fjord ↗</a
-          ><a href="#training">Training archive</a>
+          <a class="archive-shortcut" href="#training">Training archive</a>
+          <a class="fly-manual" href="./fjord.html"
+            >Fly it yourself <span aria-hidden="true">↗</span></a
+          >
         </nav>
       </div>
     </header>
@@ -58,7 +62,6 @@
               <div class="screen-bottom">
                 <span id="mode" role="status">Loading pilot…</span>
                 <div class="camera-controls">
-                  <a class="enter-fjord" href="./fjord.html">Fly here ↗</a>
                   <span>Drag to orbit</span
                   ><button id="camera">Center camera</button>
                 </div>

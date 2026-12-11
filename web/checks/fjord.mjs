@@ -10,7 +10,8 @@ export async function checkFjord(browser, base, devBase) {
   page.on('console', (message) => {
     if (message.type() === 'error') errors.push(message.text());
   });
-  await page.goto(base + '?space=fjord');
+  await page.goto(base + 'lab.html');
+  await page.getByRole('link', { name: 'Fly it yourself' }).click();
   await page.waitForURL('**/fjord.html');
   await page.getByRole('button', { name: 'Take off', exact: true }).click();
   await page.keyboard.down('w');

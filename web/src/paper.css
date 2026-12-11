@@ -1,6 +1,7 @@
 @import '@fontsource/dm-sans/latin-400.css';
 @import '@fontsource/dm-sans/latin-600.css';
 @import '@fontsource/dm-sans/latin-700.css';
+@import './identity.css';
 
 :root {
   color-scheme: light;
@@ -47,11 +48,6 @@ nav {
 .mast a,
 footer a {
   text-decoration: none;
-}
-.home {
-  color: var(--ink);
-  letter-spacing: -0.04em;
-  font-size: 1.05rem;
 }
 .pdf {
   display: inline-block;
@@ -298,3 +294,6 @@ footer {
     font-size: 9.6pt;
   }
 }
+
+.source-download { font: 600 .85rem/1.5 var(--sans); }
+@media print { .source-download { display: none; } }

@@ -59,6 +59,31 @@ try {
     ).href,
   );
   assert.equal((await pdf.body()).subarray(0, 5).toString(), '%PDF-');
+  const source = mobile.getByRole('link', { name: 'Download LaTeX source' });
+  const tex = await mobile.request.get(
+    new URL(await source.getAttribute('href'), mobile.url()).href,
+  );
+  assert.match(await tex.text(), /\\documentclass\[/);
+  await mobile.goto(url);
+  await mobile.getByRole('link', { name: 'Explore the build' }).click();
+  await mobile.getByRole('heading', { name: 'The drone we built.' }).waitFor();
+  assert.match(
+    await mobile.locator('.build-hero').innerText(),
+    /Polihack Cluj-Napoca/,
+  );
+  const clip = mobile.locator('video');
+  await clip.evaluate(async (video) => {
+    video.muted = true;
+    await video.play();
+  });
+  await mobile.waitForFunction(
+    () => document.querySelector('video').currentTime > 0.1,
+  );
+  assert.ok(
+    await mobile.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  );
   await mobile.goto(url);
   await mobile.locator('.dispatch.loaded').waitFor();
   const motion = mobile.locator('#motion');
@@ -118,6 +143,9 @@ try {
   for (const key of ['fjord', 'circuit', 'tunnel']) {
     await mobile.locator('[data-space=' + key + ']').click();
     assert.equal(await mobile.locator('body').getAttribute('data-theme'), key);
+    assert.ok(
+      await mobile.getByRole('link', { name: 'Fly it yourself' }).isVisible(),
+    );
     assert.equal(await mobile.locator('#clock').innerText(), frozen);
     assert.match(await mobile.locator('#target-pos').innerText(), /X 0.25 m/);
   }

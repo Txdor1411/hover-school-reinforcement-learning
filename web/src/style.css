@@ -1,6 +1,7 @@
 @import '@fontsource/dm-sans/latin-400.css';
 @import '@fontsource/dm-sans/latin-600.css';
 @import '@fontsource/dm-sans/latin-700.css';
+@import './identity.css';
 :root {
   --ink: #17232a;
   --sub: #4c5c65;
@@ -61,7 +62,6 @@ header {
 }
 .bar,
 nav,
-.brand,
 .title-row,
 .spaces,
 .section-head,
@@ -91,27 +91,7 @@ footer {
 .bar {
   height: 61px;
 }
-.brand {
-  gap: 10px;
-  font-size: 1.26rem;
-  font-weight: 700;
-  letter-spacing: -0.055em;
-}
-.mark {
-  width: 24px;
-  height: 24px;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 2px;
-  transform: rotate(-12deg);
-}
-.mark i {
-  border: 3px solid var(--ink);
-  border-radius: 50%;
-}
-.mark i:first-child {
-  border-color: var(--accent);
-}
+
 a {
   color: inherit;
   text-underline-offset: 4px;
@@ -119,11 +99,8 @@ a {
 nav {
   gap: 23px;
 }
-nav a,
-.brand {
-  text-decoration: none;
-}
 nav a {
+  text-decoration: none;
   font-size: 0.87rem;
   font-weight: 600;
 }
@@ -600,9 +577,7 @@ footer {
   .bar {
     height: 54px;
   }
-  .brand {
-    font-size: 1.07rem;
-  }
+
   nav {
     gap: 13px;
   }
@@ -676,11 +651,6 @@ footer {
   }
 }
 
-.enter-fjord { display:none; }
-body[data-theme='fjord'] .enter-fjord {
-  display:block; pointer-events:auto; background:#245448; color:#fff;
-  padding:6px 9px; border-radius:5px; font:inherit; text-decoration:none;
-}
 
 .target-tools{border-block-end:0;margin:16px 0 0;padding:13px 0 0;font-size:.86rem}
 .target-tools .tool-title{justify-content:flex-end}
@@ -688,3 +658,35 @@ body[data-theme='fjord'] .enter-fjord {
 .archive-panel>summary{font-size:1.2rem;letter-spacing:-.03em}
 .archive-panel .section-head{margin:8px 0 14px}
 #log{border-top:0;margin-top:0}
+
+nav .fly-manual {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 48px;
+  padding: 5px 8px 5px 20px;
+  border-radius: 6px;
+  background: #ff714b;
+  color: #1c231e;
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: -.035em;
+}
+nav .fly-manual span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  background: #1c231e;
+  color: #fffaf1;
+  border-radius: 3px;
+  font-size: 1.32rem;
+}
+nav .fly-manual:hover { background: #ff8565; text-decoration: none; }
+.bar { min-height: 70px; }
+@media (max-width: 470px) {
+  nav .archive-shortcut { display: none; }
+  nav .fly-manual { min-height: 44px; padding-left: 15px; }
+  .bar { min-height: 60px; }
+}
