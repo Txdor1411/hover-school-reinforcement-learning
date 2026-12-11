@@ -16,4 +16,5 @@ assembled parts, reduces polygon count, converts millimetres to metres,
 changes display materials, and encodes the result in glTF. The animated
 propellers and motors are illustrative additions.
 
-Battery, control and speed-controller boards, straps and cable looms are illustrative web geometry.
+The battery, control and speed-controller boards, interior power board,
+capacitors, radio receiver, straps and cable looms are illustrative web geometry.

@@ -279,6 +279,13 @@ footer a:hover {
   font-size: clamp(48px, 6.45vw, 124px);
   margin: 18px 0 23px;
 }
+.chapters .training-heading {
+  font-size: clamp(36px, 5.55vw, 112px);
+}
+.training-heading span {
+  display: block;
+  color: #ff9a72;
+}
 .chapters p:not(.chapter-label):not(.measure) {
   font-size: clamp(15px, 1.26vw, 21px);
   line-height: 1.58;
@@ -412,6 +419,9 @@ footer > a:last-child {
   .chapters h2 {
     font-size: clamp(39px, 8.2vw, 62px);
     margin: 10px 0 13px;
+  }
+  .chapters .training-heading {
+    font-size: clamp(39px, 9.8vw, 69px);
   }
   .chapters h2 br {
     display: none;

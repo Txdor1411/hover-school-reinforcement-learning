@@ -40,7 +40,6 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
   background: #25342e;
 }
 .action-film figcaption,
@@ -57,6 +56,23 @@
 .build-model figcaption span {
   font-size: 12px;
   font-weight: 400;
+}
+.flight-comparison {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 24px clamp(22px, 3vw, 48px);
+}
+.flight-comparison .action-copy {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.flight-comparison .action-copy h2,
+.flight-comparison .build-link {
+  margin: 0;
 }
 @media (max-width: 750px) {
   .flight-story {

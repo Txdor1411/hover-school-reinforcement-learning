@@ -81,20 +81,22 @@
               <p class="chapter-label">The aircraft</p>
               <h2>Meet the <br />F450.</h2>
               <p>
-                A strapped battery sits beside the flight controller and
-                electronic speed controller on the upper plate. Cable looms run
-                along the arms to the four motors.
+                A strapped battery and flight controller sit on top. Look
+                between the plates to see the receiver, power board and its pair
+                of silver-topped capacitors.
               </p>
             </div>
           </article>
           <article id="flight-training">
             <div>
-              <p class="chapter-label">Reinforcement learning</p>
-              <h2>Learning <br />to hover.</h2>
+              <p class="chapter-label">Training in Unity</p>
+              <h2 class="training-heading">
+                Reinforcement <span>Learning.</span>
+              </h2>
               <p>
-                In Unity, a neural pilot practised holding a two-metre hover. It
-                read the aircraft’s position, motion and tilt, then adjusted
-                each motor.
+                The neural pilot reads its position, motion and tilt, then
+                adjusts each motor. Holding a steady two-metre hover earns it a
+                higher reward.
               </p>
               <p class="measure">
                 <strong>3.94 <small>cm</small></strong
@@ -140,12 +142,16 @@
           >
         </div>
       </section>
-      <section class="flight-story" aria-labelledby="action-title">
+      <section
+        id="flight-footage"
+        class="flight-story"
+        aria-labelledby="action-title"
+      >
         <div class="action-copy">
           <h2 id="action-title">Drone in action.</h2>
           <p>
-            Follow the F450 off the launch deck, over the water and past the
-            lighthouse in our fjord simulator.
+            Watch our quadcopter gain height and cross the courtyard during an
+            outdoor flight test.
           </p>
           <a class="build-link" href="./fjord.html"
             >Fly the fjord <span aria-hidden="true">↗</span></a
@@ -156,16 +162,15 @@
             controls
             playsinline
             preload="none"
-            poster="./src/assets/fjord-flight.webp"
-            width="960"
-            height="540"
-            aria-label="Simulator footage of the F450 taking off and passing a lighthouse"
+            poster="./src/assets/outdoor-flight.webp"
+            width="576"
+            height="432"
+            aria-label="Our quadcopter climbing and flying across the courtyard"
           >
-            <source src="./src/assets/fjord-flight.mp4" type="video/mp4" />
-            <a href="./fjord.html">Open the flight simulator</a>
+            <source src="./src/assets/outdoor-flight.mp4" type="video/mp4" />
           </video>
           <figcaption>
-            Fjord Deck <span>Manual flight in the simulator · 8 s</span>
+            Outdoor flight test <span>Team footage · 8 s</span>
           </figcaption>
         </figure>
       </section>
@@ -174,8 +179,8 @@
           <p class="team-event">PoliHack v.20 · Cluj-Napoca</p>
           <h2 id="team-title">Meet <br />CodeBlooded<span>.</span></h2>
           <p>
-            The five of us built the quadcopter and took first place in the
-            Junior category.
+            We built this quadcopter together and won first place in the Junior
+            category at PoliHack, a local hackathon in Cluj-Napoca.
           </p>
           <a class="build-link" href="./build.html"
             >Explore the build <span aria-hidden="true">→</span></a
@@ -183,7 +188,7 @@
         </div>
         <figure class="team-portrait">
           <img
-            src="./codeblooded-team.webp"
+            src="./codeblooded-team.jpg"
             width="1440"
             height="836"
             loading="lazy"
@@ -192,7 +197,7 @@
           />
           <figcaption>
             <span>Junior winners · Team portrait</span
-            ><a href="./codeblooded-team.webp"
+            ><a href="./codeblooded-team.jpg"
               >View full-size photo <span aria-hidden="true">↗</span></a
             >
           </figcaption>

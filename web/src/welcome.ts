@@ -40,10 +40,10 @@ function makeSpecimen(canvas: HTMLCanvasElement, redraw: () => void) {
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
       }
-      const p = still ? 0.22 : progress;
-      const distance = Math.max(1.25, 1.39 / (w / h));
-      const az = 0.78 + p * 2.7,
-        elevation = 0.45 + 0.46 * Math.sin(p * Math.PI * 1.25);
+      const p = still ? 0.06 : progress;
+      const distance = Math.max(1.32, 1.46 / (w / h));
+      const az = 1.30 + p * 2.85,
+        elevation = 0.14 + 0.64 * T.MathUtils.smoothstep(p, 0.12, 0.62);
       camera.position.set(
         Math.sin(az) * Math.cos(elevation) * distance,
         Math.sin(elevation) * distance,

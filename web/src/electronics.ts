@@ -111,6 +111,59 @@ function buildElectronics() {
         [sx * 0.164, 0.002, sz * 0.161],
       ]);
     }
+  // The inside faces of the CAD plates sit at -43 and -1 mm.
+  // Mount the power board on the lower plate and leave its edges visible.
+  box(board, 0, -0.0355, 0, 0.07, 0.003, 0.047, 0.0015);
+  for (const x of [-0.027, 0.027]) {
+    for (const z of [-0.016, 0.016]) {
+      add(copper, new T.CylinderGeometry(0.003, 0.003, 0.006, 6), x, -0.04, z);
+      add(
+        metal,
+        new T.CylinderGeometry(0.002, 0.002, 0.001, 10),
+        x,
+        -0.0335,
+        z,
+      );
+    }
+  }
+
+  // Aluminium capacitor tops project above the dark insulating sleeves.
+  for (const z of [-0.009, 0.009]) {
+    add(
+      black,
+      new T.CylinderGeometry(0.0065, 0.0065, 0.019, 16),
+      0.021,
+      -0.0245,
+      z,
+    );
+    add(
+      metal,
+      new T.CylinderGeometry(0.0058, 0.0058, 0.001, 16),
+      0.021,
+      -0.0145,
+      z,
+    );
+    box(metal, 0.0274, -0.024, z, 0.0007, 0.015, 0.002);
+  }
+
+  // Receiver daughterboard, shield and front-facing harness socket.
+  box(black, -0.01, -0.031, 0, 0.026, 0.006, 0.022);
+  box(0x293f43, -0.01, -0.027, 0, 0.038, 0.002, 0.032, 0.001);
+  box(metal, -0.013, -0.022, -0.003, 0.023, 0.008, 0.021, 0.0012);
+  box(0xeee4d0, -0.01, -0.022, 0.014, 0.014, 0.008, 0.008, 0.0007);
+  for (const [offset, color] of [
+    [-0.004, black],
+    [0, 0xd95134],
+    [0.004, 0xe9ac59],
+  ]) {
+    lead(color, 0.00135, [
+      [-0.01 + offset, -0.022, 0.017],
+      [-0.009 + offset, -0.023, 0.028],
+      [0.002 + offset, -0.018, 0.035],
+      [0.012 + offset, -0.008, 0.029],
+      [0.013 + offset, -0.001, 0.022],
+    ]);
+  }
   const output = new T.Group();
   for (const [color, parts] of batches) {
     const geometry = mergeGeometries(parts)!;

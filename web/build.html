@@ -42,7 +42,7 @@
             src="./src/assets/frame-poster.webp"
             width="820"
             height="770"
-            alt="F450 simulator model viewed from above, with a strapped battery, controller stack and four motor arms"
+            alt="Side view of the F450 simulator model showing the battery on top and the electronics between the two frame plates"
           />
           <figcaption>F450 assembly <span>Simulator model</span></figcaption>
         </figure>
@@ -75,18 +75,33 @@
           </div>
         </dl>
       </section>
-      <section class="flight-story" aria-labelledby="flight-title">
+      <section
+        id="flight-footage"
+        class="flight-story flight-comparison"
+        aria-labelledby="flight-title"
+      >
         <div class="action-copy">
-          <h2 id="flight-title">Over the fjord.</h2>
-          <p>
-            Watch the F450 leave the deck, cross the water and turn past the
-            lighthouse. You can fly the same route with the keyboard or touch
-            controls.
-          </p>
+          <h2 id="flight-title">Flight footage.</h2>
           <a class="build-link" href="./fjord.html"
-            >Fly it yourself <span aria-hidden="true">↗</span></a
+            >Fly the simulator <span aria-hidden="true">↗</span></a
           >
         </div>
+        <figure class="action-film">
+          <video
+            controls
+            playsinline
+            preload="none"
+            poster="./src/assets/outdoor-flight.webp"
+            width="576"
+            height="432"
+            aria-label="Our quadcopter climbing and flying across the courtyard"
+          >
+            <source src="./src/assets/outdoor-flight.mp4" type="video/mp4" />
+          </video>
+          <figcaption>
+            Outdoor flight test <span>Team footage · 8 s</span>
+          </figcaption>
+        </figure>
         <figure class="action-film">
           <video
             controls
@@ -109,13 +124,13 @@
           <p class="team-event">PoliHack v.20 · Cluj-Napoca</p>
           <h2 id="team-title">Meet <br />CodeBlooded<span>.</span></h2>
           <p>
-            The five of us built the quadcopter and took first place in the
-            Junior category.
+            We built this quadcopter together and won first place in the Junior
+            category at PoliHack, a local hackathon in Cluj-Napoca.
           </p>
         </div>
         <figure class="team-portrait">
           <img
-            src="./codeblooded-team.webp"
+            src="./codeblooded-team.jpg"
             width="1440"
             height="836"
             loading="lazy"
@@ -124,7 +139,7 @@
           />
           <figcaption>
             <span>Junior winners · Team portrait</span
-            ><a href="./codeblooded-team.webp"
+            ><a href="./codeblooded-team.jpg"
               >View full-size photo <span aria-hidden="true">↗</span></a
             >
           </figcaption>

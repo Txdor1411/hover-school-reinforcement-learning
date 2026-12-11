@@ -84,14 +84,19 @@ try {
     await mobile.locator('.build-hero').innerText(),
     /Polihack Cluj-Napoca/,
   );
-  const clip = mobile.locator('video');
-  await clip.evaluate(async (video) => {
-    video.muted = true;
-    await video.play();
-  });
-  await mobile.waitForFunction(
-    () => document.querySelector('video').currentTime > 0.1,
-  );
+  const clips = mobile.locator('#flight-footage video');
+  assert.equal(await clips.count(), 2);
+  for (const clip of await clips.all()) {
+    await clip.evaluate(async (video) => {
+      video.muted = true;
+      await video.play();
+      await new Promise((resolve) =>
+        video.addEventListener('timeupdate', resolve, { once: true }),
+      );
+      video.pause();
+    });
+    assert.ok(await clip.evaluate((video) => video.currentTime > 0));
+  }
   assert.ok(
     await mobile.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,

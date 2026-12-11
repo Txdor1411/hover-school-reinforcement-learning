@@ -46,5 +46,6 @@ Thumbs.db
 # Compact inference graphs used by the browser lab
 !web/src/models/*.onnx
 
-# Edited simulator footage shown on the public-facing site
+# Edited showcase footage shipped with the site
 !web/src/assets/fjord-flight.mp4
+!web/src/assets/outdoor-flight.mp4
